@@ -40,7 +40,7 @@ class PriceRefreshSchedulerTest {
 
     @Test
     void runTakesSeedUrlsAndKnownProducts() {
-        // книга 1 есть и в стартовых ссылках, и в базе - не должна задвоиться
+        // книга 1 есть и в стартовых ссылках, и в базе, но не должна задвоиться
         when(repository.findAllUrls()).thenReturn(List.of(
                 "https://www.labirint.ru/books/2/", "https://www.labirint.ru/books/1/"));
         when(taskService.createTask(anyList())).thenReturn(new ParseTask("t1", 2));

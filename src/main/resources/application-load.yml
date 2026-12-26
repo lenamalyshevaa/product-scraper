@@ -1,0 +1,19 @@
+# Профиль для нагрузочных тестов: отдельная база и файлы в perf/run, сайт-заглушка вместо Лабиринта
+spring:
+  datasource:
+    url: jdbc:h2:file:./perf/run/loaddb;AUTO_SERVER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+  jpa:
+    defer-datasource-initialization: true
+  sql:
+    init:
+      mode: always
+      data-locations: file:./perf/load-data.sql
+
+parser:
+  # заглушка стоит на этом же компьютере, беречь её не нужно
+  max-requests-per-site: 50
+  retry-delay-ms: 100
+  event-log-file: perf/run/parser-events.log
+  results-file: perf/run/results.jsonl
+  scheduler:
+    enabled: false

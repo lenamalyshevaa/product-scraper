@@ -1,0 +1,40 @@
+35341:
+ num     #instances         #bytes  class name (module)
+-------------------------------------------------------
+   1:        232077       37406440  [B (java.base@21.0.12.1)
+   2:        227625        5463000  java.lang.String (java.base@21.0.12.1)
+   3:         31535        4373472  [Ljava.lang.Object; (java.base@21.0.12.1)
+   4:         23171        2728616  java.lang.Class (java.base@21.0.12.1)
+   5:         77666        2485312  java.util.concurrent.ConcurrentHashMap$Node (java.base@21.0.12.1)
+   6:         94831        2275944  org.h2.value.ValueVarchar
+   7:           633        2126040  [C (java.base@21.0.12.1)
+   8:         37818        1959848  [Lorg.h2.value.Value;
+   9:          4315        1586280  [Ljdk.internal.vm.FillerElement; (java.base@21.0.12.1)
+  10:         49311        1577952  org.h2.value.ValueTimestampTimeZone
+  11:         11109        1071776  [I (java.base@21.0.12.1)
+  12:           726        1015232  [Ljava.util.concurrent.ConcurrentHashMap$Node; (java.base@21.0.12.1)
+  13:         50660         810560  java.lang.Object (java.base@21.0.12.1)
+  14:         19903         796120  java.util.LinkedHashMap$Entry (java.base@21.0.12.1)
+  15:          9223         693848  [Ljava.util.HashMap$Node; (java.base@21.0.12.1)
+  16:          7566         665808  java.lang.reflect.Method (java.base@21.0.12.1)
+  17:         26026         624624  org.h2.value.ValueBigint
+  18:          9738         623232  java.util.LinkedHashMap (java.base@21.0.12.1)
+  19:          8264         528896  org.h2.mvstore.cache.CacheLongKeyLIRS$Entry
+  20:             2         524320  [Lorg.h2.mvstore.MVMap;
+  21:         16187         517984  java.util.HashMap$Node (java.base@21.0.12.1)
+  22:         11164         446560  java.util.TreeMap$Entry (java.base@21.0.12.1)
+  23:          8864         425472  java.lang.invoke.MemberName (java.base@21.0.12.1)
+  24:         16672         400128  java.util.ArrayList (java.base@21.0.12.1)
+  25:          8517         340680  java.math.BigDecimal (java.base@21.0.12.1)
+  26:         19376         310016  org.h2.value.ValueInteger
+  27:         11825         283800  java.lang.Long (java.base@21.0.12.1)
+  28:          6976         279040  java.lang.invoke.MethodType (java.base@21.0.12.1)
+  29:         10001         240024  org.h2.value.ValueRow
+  30:          7482         239424  org.h2.result.DefaultRow
+  31:          8620         232720  [Ljava.lang.Class; (java.base@21.0.12.1)
+  32:          3112         227344  [Ljava.lang.String; (java.base@21.0.12.1)
+  33:          6977         223264  jdk.internal.util.WeakReferenceKey (java.base@21.0.12.1)
+  34:            55         222064  [Ljava.nio.ByteBuffer; (java.base@21.0.12.1)
+  35:          6873         219936  java.lang.ref.WeakReference (java.base@21.0.12.1)
+  36:          5299         211960  org.antlr.v4.runtime.atn.BasicState
+  37:          4140         198720  java.util.HashMap (java.base@21.0.12.1)

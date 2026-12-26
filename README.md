@@ -58,7 +58,7 @@ GET http://localhost:8080/answer
 }
 ```
 
-3. Фильтры и сортировка (выполняются через `parallelStream`):
+3. Фильтры и сортировка (выполняет база одним SQL-запросом):
 
 ```
 GET http://localhost:8080/answer?sort=price&order=asc
@@ -137,6 +137,7 @@ GET  http://localhost:8080/api/pool
 |-------|-------|------------|
 | GET | `/answer` | результаты из H2 с фильтрами, сортировкой и страницами |
 | GET | `/answer/history?url=` | история цены по ссылке |
+| GET | `/answer/stats?limit=` | сводка цен: число обходов, минимальная, максимальная и последняя цена каждой книги |
 | POST | `/api/parse` | обработать одну ссылку |
 | POST | `/api/parse/batch` | обработать список ссылок в нескольких потоках |
 | POST | `/api/tasks` | создать фоновую задачу |
@@ -145,6 +146,7 @@ GET  http://localhost:8080/api/pool
 | GET | `/api/scheduler` | состояние планировщика |
 | POST | `/api/scheduler/run` | запустить обход вне расписания |
 | GET | `/api/file-results?limit=` | результаты из файла |
+| GET | `/actuator/prometheus` | метрики для Prometheus |
 
 ### Параметры /answer
 
@@ -184,7 +186,8 @@ GET  http://localhost:8080/api/pool
 | Хранение в своём файле | `ResultFileStorage` - `data/results.jsonl` |
 | Поток-демон для логирования | `EventLog` - поток `event-log-writer` пишет `logs/parser-events.log` |
 | Встроенная база H2 | `Product` (`@Entity`), `ProductRepository`, файл `data/productdb.mv.db` |
-| Фильтрация и сортировка через parallel stream | `AnswerService` |
+| Сравнение for, Stream, parallelStream и пула потоков (JMH) | `ManyPagesBenchmark` |
+| Метрики Micrometer, трейсинг OpenTelemetry | `ParseMetrics`, `TraceContext` |
 | Межсервисное взаимодействие | `PageLoader` - `WebClient` из WebFlux |
 | Потокобезопасные структуры | `ConcurrentHashMap`, `ConcurrentLinkedQueue`, `Collections.synchronizedList`, `AtomicInteger` |
 
@@ -209,9 +212,9 @@ GET  http://localhost:8080/api/pool
 
 Журнал событий: `EventLog` - потоки кладут строки в `LinkedBlockingQueue`, а отдельный поток-демон `event-log-writer` забирает их через `take()` и пишет в файл. Парсинг не ждёт записи на диск.
 
-Хранение в файле: `ResultFileStorage` дописывает каждый товар строкой JSON в `data/results.jsonl`. Доступ к файлу защищён `ReentrantReadWriteLock`: читать можно одновременно, писать - по одному.
+Хранение в файле: `ResultFileStorage` дописывает каждый товар строкой JSON в `data/results.jsonl`. Доступ к файлу защищён `ReentrantReadWriteLock`: читать можно одновременно, писать - по одному. Файл открыт всё время, а чтение берёт только хвост файла, поэтому запись почти не ждёт.
 
-Выборка `/answer`: `AnswerService` берёт все записи из H2 и обрабатывает их через `parallelStream()`. Сначала `Collectors.toConcurrentMap` оставляет для каждой ссылки последний обход, потом `filter()` применяет фильтры, `sorted()` сортирует, и из результата вырезается нужная страница.
+Выборка `/answer`: `AnswerService` собирает фильтры в `Specification`, и база отдаёт сразу нужную страницу. Последний обход каждой ссылки отмечен флагом `latest`, его ставит `ProductStore` при сохранении. Раньше здесь был `parallelStream()` по всей таблице; почему от него отказались, написано в [отчёте о производительности](docs/REPORT.md).
 
 ### Откуда берутся данные
 
@@ -254,11 +257,28 @@ GET  http://localhost:8080/api/pool
 - `AnswerServiceTest` - фильтры, сортировка и страницы;
 - `ProductControllerTest` - эндпоинты и формат ошибок.
 
+### Производительность и мониторинг
+
+Метрики, профилирование и оптимизация описаны в [docs/REPORT.md](docs/REPORT.md). Коротко: под нагрузкой 34 пользователей пропускная способность выросла с 38,8 до 339,7 запросов в секунду, p95 упал с 2968 до 306 мс.
+
+```bash
+docker compose up -d     # Prometheus :9090, Grafana :3000 (дашборд Product Scraper), Jaeger :16686
+TRACE_EXPORT=true ./mvnw spring-boot:run
+```
+
+Нагрузочный тест и бенчмарки (JMeter и VisualVM скачиваются в `tools/`, см. отчёт):
+
+```bash
+perf/run-load.sh after target/product-scraper-1.0.0.jar 120   # сайт-заглушка, JMeter, thread dump, heap dump
+perf/run-jmh.sh after                                          # JMH
+```
+
 ### Структура
 
 ```
 src/main/java/com/example/priceparser
-├── config       WebClient и пул потоков
+├── config       WebClient, пул потоков, разметка флага latest
+├── metrics      метрики Micrometer и перенос трейса между потоками
 ├── controller   REST-контроллеры и обработка ошибок
 ├── model        товар, фильтр, страница, фоновая задача
 ├── parser       разбор HTML и извлечение цены

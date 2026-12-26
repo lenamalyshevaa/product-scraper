@@ -4,9 +4,12 @@ server:
 spring:
   application:
     name: product-scraper
+  # переносит трейс из рабочих потоков в WebClient
+  reactor:
+    context-propagation: auto
   # встроенная база H2, хранится в файле data/productdb.mv.db
   datasource:
-    url: jdbc:h2:file:./data/productdb;AUTO_SERVER=TRUE
+    url: jdbc:h2:file:./data/productdb;AUTO_SERVER=TRUE;DEFAULT_NULL_ORDERING=HIGH
     username: sa
     password:
   jpa:
@@ -57,6 +60,35 @@ parser:
       https://www.labirint.ru/books/1017443/,
       https://www.labirint.ru/books/1017692/,
       https://www.labirint.ru/books/1021207/
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  metrics:
+    tags:
+      application: product-scraper
+    distribution:
+      # гистограммы нужны Grafana, чтобы считать p95
+      percentiles-histogram:
+        parser.parse: true
+        parser.stage: true
+        http.server.requests: true
+  tracing:
+    sampling:
+      # доля запросов, попадающих в Jaeger
+      probability: ${TRACE_SAMPLING:1.0}
+  otlp:
+    tracing:
+      endpoint: ${OTLP_ENDPOINT:http://localhost:4318/v1/traces}
+      # без Jaeger приложение работает так же, просто не отправляет трейсы
+      export:
+        enabled: ${TRACE_EXPORT:false}
+
+jdbc:
+  # открытие соединений и чтение строк не нужны, только сами запросы
+  includes: QUERY
 
 logging:
   level:

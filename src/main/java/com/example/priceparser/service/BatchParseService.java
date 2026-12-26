@@ -10,6 +10,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.atomic.AtomicInteger;
 
+import com.example.priceparser.metrics.TraceContext;
 import com.example.priceparser.model.BatchResult;
 import com.example.priceparser.model.ParseError;
 import com.example.priceparser.model.Product;
@@ -54,7 +55,7 @@ public class BatchParseService {
         for (int i = 0; i < threadCount; i++) {
             ParseWorker worker = new ParseWorker(queue, parseService, products, errors,
                     requestUrls, seen, pending, maxProductsFromCatalog);
-            Thread thread = new Thread(worker, "batch-worker-" + (i + 1));
+            Thread thread = new Thread(TraceContext.wrap(worker), "batch-worker-" + (i + 1));
             threads.add(thread);
             thread.start();
         }

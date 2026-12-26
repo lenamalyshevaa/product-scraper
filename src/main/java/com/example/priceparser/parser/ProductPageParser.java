@@ -6,7 +6,9 @@ import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -27,6 +29,8 @@ public class ProductPageParser {
 
     private static final int MAX_DESCRIPTION_LENGTH = 500;
     private static final Pattern YEAR = Pattern.compile("(19|20)\\d{2}");
+    private static final Pattern YEAR_LABEL = Pattern.compile("^(Год издания|Издательство):?$");
+    private static final Pattern SPACES = Pattern.compile("\\s+");
 
     @Value("${parser.catalog-link-selector}")
     private String catalogLinkSelector;
@@ -35,8 +39,18 @@ public class ProductPageParser {
      * Возвращает товар или null, если на странице нет цены.
      */
     public Product parse(String url, String html, Instant lastModified) {
-        Document doc = Jsoup.parse(html, url);
+        return parse(url, Jsoup.parse(html, url), lastModified);
+    }
 
+    /**
+     * Разбор страницы. Документ разбирается один раз: если цены нет,
+     * тот же документ передаётся в findProductLinks, а не парсится заново.
+     */
+    public Document toDocument(String url, String html) {
+        return Jsoup.parse(html, url);
+    }
+
+    public Product parse(String url, Document doc, Instant lastModified) {
         BigDecimal price = findPrice(doc);
         if (price == null) {
             return null;
@@ -62,15 +76,16 @@ public class ProductPageParser {
      * Ссылки на товары со страницы каталога.
      */
     public List<String> findProductLinks(String url, String html) {
-        Document doc = Jsoup.parse(html, url);
-        List<String> links = new ArrayList<>();
+        return findProductLinks(Jsoup.parse(html, url));
+    }
+
+    public List<String> findProductLinks(Document doc) {
+        // LinkedHashSet убирает повторы за O(1), а List.contains проверял бы весь список
+        Set<String> links = new LinkedHashSet<>();
         for (Element link : doc.select(catalogLinkSelector)) {
-            String href = link.absUrl("href");
-            if (!links.contains(href)) {
-                links.add(href);
-            }
+            links.add(link.absUrl("href"));
         }
-        return links;
+        return new ArrayList<>(links);
     }
 
     private BigDecimal findPrice(Document doc) {
@@ -184,7 +199,7 @@ public class ProductPageParser {
         }
 
         // у Лабиринта точной даты нет, есть строка "Издательство: Текст, 2023"
-        for (Element label : doc.getElementsMatchingOwnText("^(Год издания|Издательство):?$")) {
+        for (Element label : doc.getElementsMatchingOwnText(YEAR_LABEL)) {
             Element row = label.parent();
             if (row == null) {
                 continue;
@@ -220,7 +235,7 @@ public class ProductPageParser {
         if (text == null) {
             return null;
         }
-        text = text.replaceAll("\\s+", " ").trim();
+        text = SPACES.matcher(text).replaceAll(" ").trim();
         if (text.length() <= MAX_DESCRIPTION_LENGTH) {
             return text;
         }

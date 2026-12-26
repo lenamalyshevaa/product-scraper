@@ -67,6 +67,23 @@ class TaskServiceTest {
     }
 
     @Test
+    void oldFinishedTasksAreRemoved() throws Exception {
+        org.springframework.test.util.ReflectionTestUtils.setField(taskService, "maxFinishedTasks", 2);
+        List<ParseTask> created = new java.util.ArrayList<>();
+        for (int i = 0; i < 4; i++) {
+            ParseTask task = taskService.createTask(List.of("https://a.ru/" + i));
+            taskService.getTask(task.getId(), 5);
+            created.add(task);
+        }
+        taskService.createTask(List.of("https://a.ru/last"));
+
+        // из четырёх законченных остались две последние
+        assertNull(taskService.getTask(created.get(0).getId(), 0));
+        assertNull(taskService.getTask(created.get(1).getId(), 0));
+        assertNotNull(taskService.getTask(created.get(3).getId(), 0));
+    }
+
+    @Test
     void unknownTaskReturnsNull() throws Exception {
         assertNull(taskService.getTask("no-such-id", 0));
     }

@@ -1,0 +1,5 @@
+35341:
+ garbage-first heap   total 524288K, used 82611K [0x000000058a800000, 0x00000005aa800000)
+  region size 1024K, 1 young (1024K), 0 survivors (0K)
+ Metaspace       used 114806K, committed 115584K, reserved 1179648K
+  class space    used 14890K, committed 15296K, reserved 1048576K

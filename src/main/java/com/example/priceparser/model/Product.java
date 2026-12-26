@@ -3,6 +3,7 @@ package com.example.priceparser.model;
 import java.math.BigDecimal;
 import java.time.Instant;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -16,7 +17,13 @@ import jakarta.persistence.Table;
  * поэтому по одной ссылке копится история цен.
  */
 @Entity
-@Table(name = "products", indexes = @Index(name = "idx_products_url", columnList = "url"))
+// url + parsedAt нужны для истории цены, latest + parsedAt для последнего обхода, parsedAt и price для сортировки в /answer
+@Table(name = "products", indexes = {
+        @Index(name = "idx_products_url_parsed_at", columnList = "url, parsedAt"),
+        @Index(name = "idx_products_latest_parsed_at", columnList = "latest, parsedAt"),
+        @Index(name = "idx_products_parsed_at", columnList = "parsedAt"),
+        @Index(name = "idx_products_price", columnList = "price")
+})
 public class Product {
 
     @Id
@@ -47,6 +54,10 @@ public class Product {
 
     @Column(length = 100)
     private String threadName;
+
+    // true у последнего обхода ссылки, см. ProductStore; в ответах API не нужен
+    @JsonIgnore
+    private Boolean latest;
 
     public Long getId() {
         return id;
@@ -118,6 +129,14 @@ public class Product {
 
     public void setParsedAt(Instant parsedAt) {
         this.parsedAt = parsedAt;
+    }
+
+    public Boolean getLatest() {
+        return latest;
+    }
+
+    public void setLatest(Boolean latest) {
+        this.latest = latest;
     }
 
     public String getThreadName() {

@@ -18,7 +18,7 @@ import org.springframework.web.reactive.function.client.WebClient;
 import org.springframework.web.reactive.function.client.WebClientResponseException;
 
 /**
- * Вместо настоящего сайта - маленький HTTP-сервер из JDK на случайном порту.
+ * Вместо настоящего сайта поднимается маленький HTTP-сервер из JDK на случайном порту.
  */
 class PageLoaderTest {
 

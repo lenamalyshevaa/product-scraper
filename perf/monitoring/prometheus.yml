@@ -1,0 +1,8 @@
+global:
+  scrape_interval: 5s
+scrape_configs:
+  - job_name: product-scraper
+    metrics_path: /actuator/prometheus
+    static_configs:
+      # приложение работает на компьютере, а Prometheus работает в контейнере
+      - targets: ["host.docker.internal:8080"]

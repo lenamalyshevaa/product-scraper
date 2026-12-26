@@ -1,11 +1,15 @@
 package com.example.priceparser.parser;
 
 import java.math.BigDecimal;
+import java.util.regex.Pattern;
 
 /**
  * Достаёт цену и валюту из строки, например "618 ₽" или "$1,299.99".
  */
 public class PriceExtractor {
+
+    // регулярное выражение компилируется один раз, а не на каждый вызов replaceAll
+    private static final Pattern NOT_NUMBER = Pattern.compile("[^0-9.,]");
 
     public static BigDecimal extractPrice(String text) {
         if (text == null) {
@@ -13,7 +17,7 @@ public class PriceExtractor {
         }
 
         // оставляем только цифры, точки и запятые
-        String number = text.replaceAll("[^0-9.,]", "");
+        String number = NOT_NUMBER.matcher(text).replaceAll("");
         // точка в конце остаётся от "руб."
         while (number.endsWith(".") || number.endsWith(",")) {
             number = number.substring(0, number.length() - 1);
@@ -23,10 +27,10 @@ public class PriceExtractor {
         }
 
         if (number.contains(".") && number.contains(",")) {
-            // 1,299.99 - запятая разделяет тысячи
+            // в 1,299.99 запятая разделяет тысячи
             number = number.replace(",", "");
         } else {
-            // 12,50 - запятая вместо точки
+            // в 12,50 запятая стоит вместо точки
             number = number.replace(",", ".");
         }
 

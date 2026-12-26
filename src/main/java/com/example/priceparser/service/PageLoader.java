@@ -43,7 +43,7 @@ public class PageLoader {
                 // сайт не ответил: таймаут, обрыв соединения
                 lastError = e;
             } catch (WebClientResponseException e) {
-                // 404 и другие 4xx повторять бессмысленно, а 5xx - временная ошибка сервера
+                // 404 и другие 4xx повторять бессмысленно, а 5xx означает временную ошибку сервера
                 if (!e.getStatusCode().is5xxServerError()) {
                     throw e;
                 }

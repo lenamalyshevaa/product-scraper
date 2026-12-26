@@ -22,7 +22,7 @@ import org.springframework.web.server.ResponseStatusException;
 @RestControllerAdvice
 public class ErrorHandler {
 
-    // MethodArgumentNotValidException (тело запроса) - наследник BindException (параметры /answer)
+    // MethodArgumentNotValidException (тело запроса) наследует BindException (параметры /answer)
     @ExceptionHandler(BindException.class)
     public ResponseEntity<Map<String, Object>> handleValidation(BindException e) {
         FieldError fieldError = e.getBindingResult().getFieldError();

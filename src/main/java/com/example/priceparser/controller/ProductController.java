@@ -5,10 +5,12 @@ import java.util.List;
 import com.example.priceparser.model.AnswerFilter;
 import com.example.priceparser.model.BatchResult;
 import com.example.priceparser.model.PageResponse;
+import com.example.priceparser.model.PriceStats;
 import com.example.priceparser.model.Product;
 import com.example.priceparser.service.AnswerService;
 import com.example.priceparser.service.BatchParseService;
 import com.example.priceparser.service.ParseService;
+import com.example.priceparser.service.PriceStatsService;
 import com.example.priceparser.service.ResultFileStorage;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -27,13 +29,16 @@ public class ProductController {
     private final BatchParseService batchParseService;
     private final ResultFileStorage fileStorage;
     private final AnswerService answerService;
+    private final PriceStatsService priceStatsService;
 
     public ProductController(ParseService parseService, BatchParseService batchParseService,
-                             ResultFileStorage fileStorage, AnswerService answerService) {
+                             ResultFileStorage fileStorage, AnswerService answerService,
+                             PriceStatsService priceStatsService) {
         this.parseService = parseService;
         this.batchParseService = batchParseService;
         this.fileStorage = fileStorage;
         this.answerService = answerService;
+        this.priceStatsService = priceStatsService;
     }
 
     @PostMapping("/api/parse")
@@ -66,6 +71,14 @@ public class ProductController {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "По этой ссылке ещё нет данных");
         }
         return history;
+    }
+
+    /**
+     * Сводка по ценам: сколько обходов, минимальная, максимальная и последняя цена каждой книги.
+     */
+    @GetMapping("/answer/stats")
+    public List<PriceStats> stats(@RequestParam(defaultValue = "100") int limit) {
+        return priceStatsService.find(limit);
     }
 
     /**

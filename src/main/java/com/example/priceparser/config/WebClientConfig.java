@@ -19,12 +19,13 @@ public class WebClientConfig {
     private String userAgent;
 
     @Bean
-    public WebClient webClient() {
+    public WebClient webClient(WebClient.Builder builder) {
         HttpClient httpClient = HttpClient.create()
                 .followRedirect(true)
                 .responseTimeout(Duration.ofSeconds(timeoutSeconds));
 
-        return WebClient.builder()
+        // builder от Spring Boot: в нём уже включены метрики и трейсинг исходящих запросов
+        return builder
                 .clientConnector(new ReactorClientHttpConnector(httpClient))
                 .defaultHeader("User-Agent", userAgent)
                 // страницы магазинов бывают больше стандартных 256 КБ

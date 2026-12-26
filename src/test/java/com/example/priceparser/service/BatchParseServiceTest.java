@@ -11,6 +11,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import com.example.priceparser.metrics.ParseMetrics;
 import com.example.priceparser.model.BatchResult;
 import com.example.priceparser.model.Product;
 import com.example.priceparser.parser.ProductPageParser;
@@ -18,6 +19,7 @@ import com.example.priceparser.repository.ProductRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.util.ReflectionTestUtils;
+import org.springframework.transaction.support.TransactionOperations;
 
 /**
  * Загрузку страниц подменяем: страница товара с ценой, каталог со ссылками или ошибка сети.
@@ -57,7 +59,8 @@ class BatchParseServiceTest {
 
         EventLog eventLog = mock(EventLog.class);
         ParseService parseService = new ParseService(pageLoader, parser, repository,
-                mock(ResultFileStorage.class), eventLog);
+                new ProductStore(repository, TransactionOperations.withoutTransaction()),
+                mock(ResultFileStorage.class), eventLog, ParseMetrics.noop());
         batchParseService = new BatchParseService(parseService, eventLog);
         ReflectionTestUtils.setField(batchParseService, "threadCount", 4);
         ReflectionTestUtils.setField(batchParseService, "maxProductsFromCatalog", 20);

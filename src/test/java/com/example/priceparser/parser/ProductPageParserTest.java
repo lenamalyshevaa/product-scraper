@@ -14,7 +14,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.test.util.ReflectionTestUtils;
 
 /**
- * HTML в тестах - упрощённые куски настоящих страниц Лабиринта и book24.
+ * В тестах используются упрощённые куски настоящих страниц Лабиринта и book24.
  */
 class ProductPageParserTest {
 

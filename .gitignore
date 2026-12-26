@@ -5,3 +5,5 @@ logs/
 *.iml
 .vscode/
 .DS_Store
+tools/
+perf/run/

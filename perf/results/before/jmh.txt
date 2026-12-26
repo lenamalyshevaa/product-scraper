@@ -1,0 +1,1680 @@
+# JMH version: 1.37
+# VM version: JDK 21.0.12.1, OpenJDK 64-Bit Server VM, 21.0.12.1+1-LTS
+# VM invoker: /Users/elena/Library/Java/JavaVirtualMachines/ms-21.0.12.1/Contents/Home/bin/java
+# VM options: -Xms1g -Xmx1g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 4 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.example.priceparser.benchmark.ManyPagesBenchmark.executorService
+# Parameters: (pages = 1)
+
+# Run progress: 0.00% complete, ETA 00:04:12
+# Fork: 1 of 2
+# Warmup Iteration   1: 4.705 ms/op
+# Warmup Iteration   2: 2.409 ms/op
+# Warmup Iteration   3: 2.541 ms/op
+# Warmup Iteration   4: 2.011 ms/op
+Iteration   1: 1.561 ms/op
+                 gc.alloc.rate:      1254.759 MB/sec
+                 gc.alloc.rate.norm: 2054273.470 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            1.000 ms
+
+Iteration   2: 2.007 ms/op
+                 gc.alloc.rate:      975.878 MB/sec
+                 gc.alloc.rate.norm: 2054053.860 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   3: 1.337 ms/op
+                 gc.alloc.rate:      1464.699 MB/sec
+                 gc.alloc.rate.norm: 2053998.415 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   4: 1.438 ms/op
+                 gc.alloc.rate:      1361.322 MB/sec
+                 gc.alloc.rate.norm: 2053985.963 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            1.000 ms
+
+Iteration   5: 1.377 ms/op
+                 gc.alloc.rate:      1421.960 MB/sec
+                 gc.alloc.rate.norm: 2053991.200 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            3.000 ms
+
+
+# Run progress: 3.57% complete, ETA 00:04:16
+# Fork: 2 of 2
+# Warmup Iteration   1: 2.352 ms/op
+# Warmup Iteration   2: 1.725 ms/op
+# Warmup Iteration   3: 1.345 ms/op
+# Warmup Iteration   4: 1.416 ms/op
+Iteration   1: 1.315 ms/op
+                 gc.alloc.rate:      1488.427 MB/sec
+                 gc.alloc.rate.norm: 2054015.027 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   2: 1.432 ms/op
+                 gc.alloc.rate:      1367.274 MB/sec
+                 gc.alloc.rate.norm: 2053986.000 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            1.000 ms
+
+Iteration   3: 1.725 ms/op
+                 gc.alloc.rate:      1135.174 MB/sec
+                 gc.alloc.rate.norm: 2053992.357 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   4: 1.280 ms/op
+                 gc.alloc.rate:      1529.715 MB/sec
+                 gc.alloc.rate.norm: 2053984.846 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   5: 1.424 ms/op
+                 gc.alloc.rate:      1374.731 MB/sec
+                 gc.alloc.rate.norm: 2053927.501 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            2.000 ms
+
+
+
+Result "com.example.priceparser.benchmark.ManyPagesBenchmark.executorService":
+  1.490 ±(99.9%) 0.337 ms/op [Average]
+  (min, avg, max) = (1.280, 1.490, 2.007), stdev = 0.223
+  CI (99.9%): [1.152, 1.827] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.executorService:gc.alloc.rate":
+  1337.394 ±(99.9%) 259.147 MB/sec [Average]
+  (min, avg, max) = (975.878, 1337.394, 1529.715), stdev = 171.410
+  CI (99.9%): [1078.247, 1596.541] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.executorService:gc.alloc.rate.norm":
+  2054020.864 ±(99.9%) 142.162 B/op [Average]
+  (min, avg, max) = (2053927.501, 2054020.864, 2054273.470), stdev = 94.031
+  CI (99.9%): [2053878.702, 2054163.026] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.executorService:gc.count":
+  23.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (2.000, 2.300, 3.000), stdev = 0.483
+  CI (99.9%): [23.000, 23.000] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.executorService:gc.time":
+  21.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 2.100, 3.000), stdev = 0.876
+  CI (99.9%): [21.000, 21.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.12.1, OpenJDK 64-Bit Server VM, 21.0.12.1+1-LTS
+# VM invoker: /Users/elena/Library/Java/JavaVirtualMachines/ms-21.0.12.1/Contents/Home/bin/java
+# VM options: -Xms1g -Xmx1g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 4 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.example.priceparser.benchmark.ManyPagesBenchmark.executorService
+# Parameters: (pages = 8)
+
+# Run progress: 7.14% complete, ETA 00:04:05
+# Fork: 1 of 2
+# Warmup Iteration   1: 11.182 ms/op
+# Warmup Iteration   2: 5.348 ms/op
+# Warmup Iteration   3: 5.108 ms/op
+# Warmup Iteration   4: 4.957 ms/op
+Iteration   1: 5.188 ms/op
+                 gc.alloc.rate:      3019.670 MB/sec
+                 gc.alloc.rate.norm: 16431544.990 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            8.000 ms
+
+Iteration   2: 5.272 ms/op
+                 gc.alloc.rate:      2971.587 MB/sec
+                 gc.alloc.rate.norm: 16431211.411 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            7.000 ms
+
+Iteration   3: 5.891 ms/op
+                 gc.alloc.rate:      2658.653 MB/sec
+                 gc.alloc.rate.norm: 16430801.365 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            7.000 ms
+
+Iteration   4: 4.717 ms/op
+                 gc.alloc.rate:      3320.743 MB/sec
+                 gc.alloc.rate.norm: 16430739.455 B/op
+                 gc.count:           6.000 counts
+                 gc.time:            8.000 ms
+
+Iteration   5: 5.661 ms/op
+                 gc.alloc.rate:      2764.828 MB/sec
+                 gc.alloc.rate.norm: 16430777.933 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            6.000 ms
+
+
+# Run progress: 10.71% complete, ETA 00:03:55
+# Fork: 2 of 2
+# Warmup Iteration   1: 11.845 ms/op
+# Warmup Iteration   2: 4.967 ms/op
+# Warmup Iteration   3: 6.985 ms/op
+# Warmup Iteration   4: 5.041 ms/op
+Iteration   1: 5.410 ms/op
+                 gc.alloc.rate:      2896.199 MB/sec
+                 gc.alloc.rate.norm: 16431728.259 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            6.000 ms
+
+Iteration   2: 5.455 ms/op
+                 gc.alloc.rate:      2871.579 MB/sec
+                 gc.alloc.rate.norm: 16431562.130 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            7.000 ms
+
+Iteration   3: 4.995 ms/op
+                 gc.alloc.rate:      3136.104 MB/sec
+                 gc.alloc.rate.norm: 16431185.980 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            6.000 ms
+
+Iteration   4: 5.348 ms/op
+                 gc.alloc.rate:      2928.871 MB/sec
+                 gc.alloc.rate.norm: 16430741.106 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            10.000 ms
+
+Iteration   5: 4.857 ms/op
+                 gc.alloc.rate:      3224.040 MB/sec
+                 gc.alloc.rate.norm: 16430753.894 B/op
+                 gc.count:           6.000 counts
+                 gc.time:            8.000 ms
+
+
+
+Result "com.example.priceparser.benchmark.ManyPagesBenchmark.executorService":
+  5.279 ±(99.9%) 0.542 ms/op [Average]
+  (min, avg, max) = (4.717, 5.279, 5.891), stdev = 0.358
+  CI (99.9%): [4.738, 5.821] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.executorService:gc.alloc.rate":
+  2979.227 ±(99.9%) 307.627 MB/sec [Average]
+  (min, avg, max) = (2658.653, 2979.227, 3320.743), stdev = 203.476
+  CI (99.9%): [2671.600, 3286.854] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.executorService:gc.alloc.rate.norm":
+  16431104.652 ±(99.9%) 595.725 B/op [Average]
+  (min, avg, max) = (16430739.455, 16431104.652, 16431728.259), stdev = 394.036
+  CI (99.9%): [16430508.927, 16431700.378] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.executorService:gc.count":
+  49.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (4.000, 4.900, 6.000), stdev = 0.738
+  CI (99.9%): [49.000, 49.000] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.executorService:gc.time":
+  73.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (6.000, 7.300, 10.000), stdev = 1.252
+  CI (99.9%): [73.000, 73.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.12.1, OpenJDK 64-Bit Server VM, 21.0.12.1+1-LTS
+# VM invoker: /Users/elena/Library/Java/JavaVirtualMachines/ms-21.0.12.1/Contents/Home/bin/java
+# VM options: -Xms1g -Xmx1g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 4 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.example.priceparser.benchmark.ManyPagesBenchmark.executorService
+# Parameters: (pages = 50)
+
+# Run progress: 14.29% complete, ETA 00:03:46
+# Fork: 1 of 2
+# Warmup Iteration   1: 60.471 ms/op
+# Warmup Iteration   2: 32.020 ms/op
+# Warmup Iteration   3: 31.442 ms/op
+# Warmup Iteration   4: 29.152 ms/op
+Iteration   1: 28.020 ms/op
+                 gc.alloc.rate:      3494.769 MB/sec
+                 gc.alloc.rate.norm: 102700332.667 B/op
+                 gc.count:           6.000 counts
+                 gc.time:            9.000 ms
+
+Iteration   2: 28.063 ms/op
+                 gc.alloc.rate:      3489.178 MB/sec
+                 gc.alloc.rate.norm: 102696758.000 B/op
+                 gc.count:           6.000 counts
+                 gc.time:            9.000 ms
+
+Iteration   3: 26.443 ms/op
+                 gc.alloc.rate:      3702.690 MB/sec
+                 gc.alloc.rate.norm: 102694693.895 B/op
+                 gc.count:           6.000 counts
+                 gc.time:            7.000 ms
+
+Iteration   4: 29.142 ms/op
+                 gc.alloc.rate:      3360.090 MB/sec
+                 gc.alloc.rate.norm: 102694607.314 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            8.000 ms
+
+Iteration   5: 27.272 ms/op
+                 gc.alloc.rate:      3588.192 MB/sec
+                 gc.alloc.rate.norm: 102694834.378 B/op
+                 gc.count:           6.000 counts
+                 gc.time:            9.000 ms
+
+
+# Run progress: 17.86% complete, ETA 00:03:37
+# Fork: 2 of 2
+# Warmup Iteration   1: 79.278 ms/op
+# Warmup Iteration   2: 29.001 ms/op
+# Warmup Iteration   3: 27.959 ms/op
+# Warmup Iteration   4: 30.503 ms/op
+Iteration   1: 30.070 ms/op
+                 gc.alloc.rate:      3254.000 MB/sec
+                 gc.alloc.rate.norm: 102691221.412 B/op
+                 gc.count:           6.000 counts
+                 gc.time:            10.000 ms
+
+Iteration   2: 30.775 ms/op
+                 gc.alloc.rate:      3171.118 MB/sec
+                 gc.alloc.rate.norm: 102687209.455 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            8.000 ms
+
+Iteration   3: 27.554 ms/op
+                 gc.alloc.rate:      3553.143 MB/sec
+                 gc.alloc.rate.norm: 102686284.324 B/op
+                 gc.count:           6.000 counts
+                 gc.time:            8.000 ms
+
+Iteration   4: 30.893 ms/op
+                 gc.alloc.rate:      3163.486 MB/sec
+                 gc.alloc.rate.norm: 102686263.758 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            9.000 ms
+
+Iteration   5: 27.593 ms/op
+                 gc.alloc.rate:      3544.027 MB/sec
+                 gc.alloc.rate.norm: 102686332.541 B/op
+                 gc.count:           6.000 counts
+                 gc.time:            19.000 ms
+
+
+
+Result "com.example.priceparser.benchmark.ManyPagesBenchmark.executorService":
+  28.582 ±(99.9%) 2.342 ms/op [Average]
+  (min, avg, max) = (26.443, 28.582, 30.893), stdev = 1.549
+  CI (99.9%): [26.241, 30.924] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.executorService:gc.alloc.rate":
+  3432.069 ±(99.9%) 280.189 MB/sec [Average]
+  (min, avg, max) = (3163.486, 3432.069, 3702.690), stdev = 185.328
+  CI (99.9%): [3151.880, 3712.258] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.executorService:gc.alloc.rate.norm":
+  102691853.774 ±(99.9%) 7728.665 B/op [Average]
+  (min, avg, max) = (102686263.758, 102691853.774, 102700332.667), stdev = 5112.034
+  CI (99.9%): [102684125.109, 102699582.440] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.executorService:gc.count":
+  57.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (5.000, 5.700, 6.000), stdev = 0.483
+  CI (99.9%): [57.000, 57.000] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.executorService:gc.time":
+  96.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (7.000, 9.600, 19.000), stdev = 3.406
+  CI (99.9%): [96.000, 96.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.12.1, OpenJDK 64-Bit Server VM, 21.0.12.1+1-LTS
+# VM invoker: /Users/elena/Library/Java/JavaVirtualMachines/ms-21.0.12.1/Contents/Home/bin/java
+# VM options: -Xms1g -Xmx1g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 4 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.example.priceparser.benchmark.ManyPagesBenchmark.forLoop
+# Parameters: (pages = 1)
+
+# Run progress: 21.43% complete, ETA 00:03:28
+# Fork: 1 of 2
+# Warmup Iteration   1: 2.133 ms/op
+# Warmup Iteration   2: 1.510 ms/op
+# Warmup Iteration   3: 1.246 ms/op
+# Warmup Iteration   4: 1.289 ms/op
+Iteration   1: 1.381 ms/op
+                 gc.alloc.rate:      1418.155 MB/sec
+                 gc.alloc.rate.norm: 2053666.678 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   2: 1.296 ms/op
+                 gc.alloc.rate:      1511.432 MB/sec
+                 gc.alloc.rate.norm: 2053656.948 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   3: 1.451 ms/op
+                 gc.alloc.rate:      1349.250 MB/sec
+                 gc.alloc.rate.norm: 2053661.668 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   4: 1.227 ms/op
+                 gc.alloc.rate:      1594.566 MB/sec
+                 gc.alloc.rate.norm: 2053656.479 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   5: 1.589 ms/op
+                 gc.alloc.rate:      1231.416 MB/sec
+                 gc.alloc.rate.norm: 2053662.635 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            3.000 ms
+
+
+# Run progress: 25.00% complete, ETA 00:03:19
+# Fork: 2 of 2
+# Warmup Iteration   1: 2.181 ms/op
+# Warmup Iteration   2: 1.607 ms/op
+# Warmup Iteration   3: 1.395 ms/op
+# Warmup Iteration   4: 1.323 ms/op
+Iteration   1: 1.270 ms/op
+                 gc.alloc.rate:      1541.457 MB/sec
+                 gc.alloc.rate.norm: 2053709.962 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   2: 1.396 ms/op
+                 gc.alloc.rate:      1402.391 MB/sec
+                 gc.alloc.rate.norm: 2053689.631 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   3: 1.263 ms/op
+                 gc.alloc.rate:      1550.751 MB/sec
+                 gc.alloc.rate.norm: 2053691.940 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            4.000 ms
+
+Iteration   4: 1.235 ms/op
+                 gc.alloc.rate:      1585.457 MB/sec
+                 gc.alloc.rate.norm: 2053688.531 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            1.000 ms
+
+Iteration   5: 1.472 ms/op
+                 gc.alloc.rate:      1326.564 MB/sec
+                 gc.alloc.rate.norm: 2053693.564 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            4.000 ms
+
+
+
+Result "com.example.priceparser.benchmark.ManyPagesBenchmark.forLoop":
+  1.358 ±(99.9%) 0.182 ms/op [Average]
+  (min, avg, max) = (1.227, 1.358, 1.589), stdev = 0.120
+  CI (99.9%): [1.176, 1.540] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.forLoop:gc.alloc.rate":
+  1451.144 ±(99.9%) 187.190 MB/sec [Average]
+  (min, avg, max) = (1231.416, 1451.144, 1594.566), stdev = 123.815
+  CI (99.9%): [1263.954, 1638.334] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.forLoop:gc.alloc.rate.norm":
+  2053677.804 ±(99.9%) 28.691 B/op [Average]
+  (min, avg, max) = (2053656.479, 2053677.804, 2053709.962), stdev = 18.977
+  CI (99.9%): [2053649.113, 2053706.495] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.forLoop:gc.count":
+  25.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (2.000, 2.500, 3.000), stdev = 0.527
+  CI (99.9%): [25.000, 25.000] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.forLoop:gc.time":
+  25.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 2.500, 4.000), stdev = 0.972
+  CI (99.9%): [25.000, 25.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.12.1, OpenJDK 64-Bit Server VM, 21.0.12.1+1-LTS
+# VM invoker: /Users/elena/Library/Java/JavaVirtualMachines/ms-21.0.12.1/Contents/Home/bin/java
+# VM options: -Xms1g -Xmx1g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 4 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.example.priceparser.benchmark.ManyPagesBenchmark.forLoop
+# Parameters: (pages = 8)
+
+# Run progress: 28.57% complete, ETA 00:03:09
+# Fork: 1 of 2
+# Warmup Iteration   1: 17.650 ms/op
+# Warmup Iteration   2: 13.259 ms/op
+# Warmup Iteration   3: 10.489 ms/op
+# Warmup Iteration   4: 12.589 ms/op
+Iteration   1: 11.377 ms/op
+                 gc.alloc.rate:      1376.990 MB/sec
+                 gc.alloc.rate.norm: 16430505.618 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   2: 10.002 ms/op
+                 gc.alloc.rate:      1566.321 MB/sec
+                 gc.alloc.rate.norm: 16430237.307 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   3: 10.362 ms/op
+                 gc.alloc.rate:      1511.913 MB/sec
+                 gc.alloc.rate.norm: 16430265.979 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   4: 10.008 ms/op
+                 gc.alloc.rate:      1565.287 MB/sec
+                 gc.alloc.rate.norm: 16430241.505 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   5: 9.893 ms/op
+                 gc.alloc.rate:      1582.907 MB/sec
+                 gc.alloc.rate.norm: 16430258.824 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            2.000 ms
+
+
+# Run progress: 32.14% complete, ETA 00:02:59
+# Fork: 2 of 2
+# Warmup Iteration   1: 18.374 ms/op
+# Warmup Iteration   2: 12.434 ms/op
+# Warmup Iteration   3: 10.900 ms/op
+# Warmup Iteration   4: 10.985 ms/op
+Iteration   1: 9.979 ms/op
+                 gc.alloc.rate:      1569.919 MB/sec
+                 gc.alloc.rate.norm: 16430405.228 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            1.000 ms
+
+Iteration   2: 9.851 ms/op
+                 gc.alloc.rate:      1590.445 MB/sec
+                 gc.alloc.rate.norm: 16430235.765 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   3: 9.821 ms/op
+                 gc.alloc.rate:      1595.055 MB/sec
+                 gc.alloc.rate.norm: 16430260.272 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   4: 12.211 ms/op
+                 gc.alloc.rate:      1282.722 MB/sec
+                 gc.alloc.rate.norm: 16430257.446 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            5.000 ms
+
+Iteration   5: 10.273 ms/op
+                 gc.alloc.rate:      1524.399 MB/sec
+                 gc.alloc.rate.norm: 16430264.245 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            1.000 ms
+
+
+
+Result "com.example.priceparser.benchmark.ManyPagesBenchmark.forLoop":
+  10.378 ±(99.9%) 1.196 ms/op [Average]
+  (min, avg, max) = (9.821, 10.378, 12.211), stdev = 0.791
+  CI (99.9%): [9.182, 11.573] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.forLoop:gc.alloc.rate":
+  1516.596 ±(99.9%) 157.732 MB/sec [Average]
+  (min, avg, max) = (1282.722, 1516.596, 1595.055), stdev = 104.330
+  CI (99.9%): [1358.864, 1674.328] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.forLoop:gc.alloc.rate.norm":
+  16430293.219 ±(99.9%) 135.122 B/op [Average]
+  (min, avg, max) = (16430235.765, 16430293.219, 16430505.618), stdev = 89.375
+  CI (99.9%): [16430158.097, 16430428.341] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.forLoop:gc.count":
+  25.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (2.000, 2.500, 3.000), stdev = 0.527
+  CI (99.9%): [25.000, 25.000] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.forLoop:gc.time":
+  23.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 2.300, 5.000), stdev = 1.160
+  CI (99.9%): [23.000, 23.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.12.1, OpenJDK 64-Bit Server VM, 21.0.12.1+1-LTS
+# VM invoker: /Users/elena/Library/Java/JavaVirtualMachines/ms-21.0.12.1/Contents/Home/bin/java
+# VM options: -Xms1g -Xmx1g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 4 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.example.priceparser.benchmark.ManyPagesBenchmark.forLoop
+# Parameters: (pages = 50)
+
+# Run progress: 35.71% complete, ETA 00:02:50
+# Fork: 1 of 2
+# Warmup Iteration   1: 115.893 ms/op
+# Warmup Iteration   2: 81.030 ms/op
+# Warmup Iteration   3: 66.766 ms/op
+# Warmup Iteration   4: 72.361 ms/op
+Iteration   1: 65.221 ms/op
+                 gc.alloc.rate:      1500.305 MB/sec
+                 gc.alloc.rate.norm: 102687535.529 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   2: 84.147 ms/op
+                 gc.alloc.rate:      1163.416 MB/sec
+                 gc.alloc.rate.norm: 102686866.667 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   3: 61.326 ms/op
+                 gc.alloc.rate:      1596.628 MB/sec
+                 gc.alloc.rate.norm: 102686845.176 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   4: 65.498 ms/op
+                 gc.alloc.rate:      1494.796 MB/sec
+                 gc.alloc.rate.norm: 102686722.000 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            1.000 ms
+
+Iteration   5: 72.902 ms/op
+                 gc.alloc.rate:      1342.039 MB/sec
+                 gc.alloc.rate.norm: 102686961.714 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            3.000 ms
+
+
+# Run progress: 39.29% complete, ETA 00:02:41
+# Fork: 2 of 2
+# Warmup Iteration   1: 113.953 ms/op
+# Warmup Iteration   2: 84.945 ms/op
+# Warmup Iteration   3: 64.575 ms/op
+# Warmup Iteration   4: 80.268 ms/op
+Iteration   1: 64.077 ms/op
+                 gc.alloc.rate:      1528.065 MB/sec
+                 gc.alloc.rate.norm: 102687817.500 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   2: 61.347 ms/op
+                 gc.alloc.rate:      1596.132 MB/sec
+                 gc.alloc.rate.norm: 102686694.588 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   3: 66.612 ms/op
+                 gc.alloc.rate:      1469.807 MB/sec
+                 gc.alloc.rate.norm: 102686882.000 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   4: 64.953 ms/op
+                 gc.alloc.rate:      1507.480 MB/sec
+                 gc.alloc.rate.norm: 102686720.000 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   5: 71.984 ms/op
+                 gc.alloc.rate:      1359.217 MB/sec
+                 gc.alloc.rate.norm: 102686961.714 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            2.000 ms
+
+
+
+Result "com.example.priceparser.benchmark.ManyPagesBenchmark.forLoop":
+  67.807 ±(99.9%) 10.446 ms/op [Average]
+  (min, avg, max) = (61.326, 67.807, 84.147), stdev = 6.909
+  CI (99.9%): [57.361, 78.253] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.forLoop:gc.alloc.rate":
+  1455.788 ±(99.9%) 200.871 MB/sec [Average]
+  (min, avg, max) = (1163.416, 1455.788, 1596.628), stdev = 132.864
+  CI (99.9%): [1254.918, 1656.659] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.forLoop:gc.alloc.rate.norm":
+  102687000.689 ±(99.9%) 566.281 B/op [Average]
+  (min, avg, max) = (102686694.588, 102687000.689, 102687817.500), stdev = 374.560
+  CI (99.9%): [102686434.408, 102687566.970] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.forLoop:gc.count":
+  25.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (2.000, 2.500, 3.000), stdev = 0.527
+  CI (99.9%): [25.000, 25.000] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.forLoop:gc.time":
+  22.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 2.200, 3.000), stdev = 0.632
+  CI (99.9%): [22.000, 22.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.12.1, OpenJDK 64-Bit Server VM, 21.0.12.1+1-LTS
+# VM invoker: /Users/elena/Library/Java/JavaVirtualMachines/ms-21.0.12.1/Contents/Home/bin/java
+# VM options: -Xms1g -Xmx1g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 4 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.example.priceparser.benchmark.ManyPagesBenchmark.parallelStream
+# Parameters: (pages = 1)
+
+# Run progress: 42.86% complete, ETA 00:02:32
+# Fork: 1 of 2
+# Warmup Iteration   1: 2.114 ms/op
+# Warmup Iteration   2: 1.806 ms/op
+# Warmup Iteration   3: 1.310 ms/op
+# Warmup Iteration   4: 1.313 ms/op
+Iteration   1: 1.348 ms/op
+                 gc.alloc.rate:      1452.742 MB/sec
+                 gc.alloc.rate.norm: 2053959.432 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   2: 1.255 ms/op
+                 gc.alloc.rate:      1560.138 MB/sec
+                 gc.alloc.rate.norm: 2053936.658 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   3: 1.285 ms/op
+                 gc.alloc.rate:      1523.658 MB/sec
+                 gc.alloc.rate.norm: 2053940.185 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            5.000 ms
+
+Iteration   4: 1.245 ms/op
+                 gc.alloc.rate:      1573.001 MB/sec
+                 gc.alloc.rate.norm: 2053936.955 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   5: 1.343 ms/op
+                 gc.alloc.rate:      1457.507 MB/sec
+                 gc.alloc.rate.norm: 2053941.159 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            2.000 ms
+
+
+# Run progress: 46.43% complete, ETA 00:02:22
+# Fork: 2 of 2
+# Warmup Iteration   1: 2.137 ms/op
+# Warmup Iteration   2: 1.547 ms/op
+# Warmup Iteration   3: 1.923 ms/op
+# Warmup Iteration   4: 1.807 ms/op
+Iteration   1: 2.507 ms/op
+                 gc.alloc.rate:      781.003 MB/sec
+                 gc.alloc.rate.norm: 2054014.344 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            14.000 ms
+
+Iteration   2: 2.335 ms/op
+                 gc.alloc.rate:      836.468 MB/sec
+                 gc.alloc.rate.norm: 2053976.854 B/op
+                 gc.count:           1.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   3: 2.408 ms/op
+                 gc.alloc.rate:      810.955 MB/sec
+                 gc.alloc.rate.norm: 2053944.746 B/op
+                 gc.count:           1.000 counts
+                 gc.time:            5.000 ms
+
+Iteration   4: 2.503 ms/op
+                 gc.alloc.rate:      782.104 MB/sec
+                 gc.alloc.rate.norm: 2053945.274 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            4.000 ms
+
+Iteration   5: 3.032 ms/op
+                 gc.alloc.rate:      644.000 MB/sec
+                 gc.alloc.rate.norm: 2053955.988 B/op
+                 gc.count:           1.000 counts
+                 gc.time:            6.000 ms
+
+
+
+Result "com.example.priceparser.benchmark.ManyPagesBenchmark.parallelStream":
+  1.926 ±(99.9%) 1.044 ms/op [Average]
+  (min, avg, max) = (1.245, 1.926, 3.032), stdev = 0.691
+  CI (99.9%): [0.882, 2.970] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.parallelStream:gc.alloc.rate":
+  1142.158 ±(99.9%) 599.080 MB/sec [Average]
+  (min, avg, max) = (644.000, 1142.158, 1573.001), stdev = 396.254
+  CI (99.9%): [543.078, 1741.237] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.parallelStream:gc.alloc.rate.norm":
+  2053955.159 ±(99.9%) 36.662 B/op [Average]
+  (min, avg, max) = (2053936.658, 2053955.159, 2054014.344), stdev = 24.250
+  CI (99.9%): [2053918.497, 2053991.822] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.parallelStream:gc.count":
+  20.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (1.000, 2.000, 3.000), stdev = 0.816
+  CI (99.9%): [20.000, 20.000] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.parallelStream:gc.time":
+  44.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (2.000, 4.400, 14.000), stdev = 3.718
+  CI (99.9%): [44.000, 44.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.12.1, OpenJDK 64-Bit Server VM, 21.0.12.1+1-LTS
+# VM invoker: /Users/elena/Library/Java/JavaVirtualMachines/ms-21.0.12.1/Contents/Home/bin/java
+# VM options: -Xms1g -Xmx1g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 4 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.example.priceparser.benchmark.ManyPagesBenchmark.parallelStream
+# Parameters: (pages = 8)
+
+# Run progress: 50.00% complete, ETA 00:02:12
+# Fork: 1 of 2
+# Warmup Iteration   1: 106.322 ms/op
+# Warmup Iteration   2: 12.289 ms/op
+# Warmup Iteration   3: 10.241 ms/op
+# Warmup Iteration   4: 8.113 ms/op
+Iteration   1: 8.249 ms/op
+                 gc.alloc.rate:      1898.505 MB/sec
+                 gc.alloc.rate.norm: 16432964.459 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            12.000 ms
+
+Iteration   2: 8.606 ms/op
+                 gc.alloc.rate:      1819.660 MB/sec
+                 gc.alloc.rate.norm: 16432025.162 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            22.000 ms
+
+Iteration   3: 6.222 ms/op
+                 gc.alloc.rate:      2513.883 MB/sec
+                 gc.alloc.rate.norm: 16432021.580 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            20.000 ms
+
+Iteration   4: 5.902 ms/op
+                 gc.alloc.rate:      2653.071 MB/sec
+                 gc.alloc.rate.norm: 16431697.497 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            7.000 ms
+
+Iteration   5: 5.867 ms/op
+                 gc.alloc.rate:      2662.084 MB/sec
+                 gc.alloc.rate.norm: 16431119.721 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            11.000 ms
+
+
+# Run progress: 53.57% complete, ETA 00:02:03
+# Fork: 2 of 2
+# Warmup Iteration   1: 19.762 ms/op
+# Warmup Iteration   2: 7.352 ms/op
+# Warmup Iteration   3: 11.377 ms/op
+# Warmup Iteration   4: 6.254 ms/op
+Iteration   1: 6.704 ms/op
+                 gc.alloc.rate:      2323.208 MB/sec
+                 gc.alloc.rate.norm: 16431949.722 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            18.000 ms
+
+Iteration   2: 7.895 ms/op
+                 gc.alloc.rate:      1983.878 MB/sec
+                 gc.alloc.rate.norm: 16431892.750 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            10.000 ms
+
+Iteration   3: 6.425 ms/op
+                 gc.alloc.rate:      2436.755 MB/sec
+                 gc.alloc.rate.norm: 16431252.076 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            15.000 ms
+
+Iteration   4: 6.462 ms/op
+                 gc.alloc.rate:      2420.975 MB/sec
+                 gc.alloc.rate.norm: 16431062.410 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            10.000 ms
+
+Iteration   5: 7.122 ms/op
+                 gc.alloc.rate:      2194.484 MB/sec
+                 gc.alloc.rate.norm: 16431007.149 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            9.000 ms
+
+
+
+Result "com.example.priceparser.benchmark.ManyPagesBenchmark.parallelStream":
+  6.945 ±(99.9%) 1.489 ms/op [Average]
+  (min, avg, max) = (5.867, 6.945, 8.606), stdev = 0.985
+  CI (99.9%): [5.457, 8.434] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.parallelStream:gc.alloc.rate":
+  2290.650 ±(99.9%) 461.193 MB/sec [Average]
+  (min, avg, max) = (1819.660, 2290.650, 2662.084), stdev = 305.051
+  CI (99.9%): [1829.457, 2751.843] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.parallelStream:gc.alloc.rate.norm":
+  16431699.253 ±(99.9%) 919.825 B/op [Average]
+  (min, avg, max) = (16431007.149, 16431699.253, 16432964.459), stdev = 608.408
+  CI (99.9%): [16430779.427, 16432619.078] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.parallelStream:gc.count":
+  39.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (3.000, 3.900, 5.000), stdev = 0.568
+  CI (99.9%): [39.000, 39.000] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.parallelStream:gc.time":
+  134.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (7.000, 13.400, 22.000), stdev = 5.082
+  CI (99.9%): [134.000, 134.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.12.1, OpenJDK 64-Bit Server VM, 21.0.12.1+1-LTS
+# VM invoker: /Users/elena/Library/Java/JavaVirtualMachines/ms-21.0.12.1/Contents/Home/bin/java
+# VM options: -Xms1g -Xmx1g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 4 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.example.priceparser.benchmark.ManyPagesBenchmark.parallelStream
+# Parameters: (pages = 50)
+
+# Run progress: 57.14% complete, ETA 00:01:54
+# Fork: 1 of 2
+# Warmup Iteration   1: 120.576 ms/op
+# Warmup Iteration   2: 66.972 ms/op
+# Warmup Iteration   3: 46.182 ms/op
+# Warmup Iteration   4: 34.369 ms/op
+Iteration   1: 34.983 ms/op
+                 gc.alloc.rate:      2797.230 MB/sec
+                 gc.alloc.rate.norm: 102700920.828 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            15.000 ms
+
+Iteration   2: 31.991 ms/op
+                 gc.alloc.rate:      3058.319 MB/sec
+                 gc.alloc.rate.norm: 102696659.500 B/op
+                 gc.count:           6.000 counts
+                 gc.time:            17.000 ms
+
+Iteration   3: 39.628 ms/op
+                 gc.alloc.rate:      2463.807 MB/sec
+                 gc.alloc.rate.norm: 102696614.815 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            8.000 ms
+
+Iteration   4: 40.830 ms/op
+                 gc.alloc.rate:      2397.175 MB/sec
+                 gc.alloc.rate.norm: 102695139.520 B/op
+                 gc.count:           4.000 counts
+                 gc.time:            17.000 ms
+
+Iteration   5: 31.404 ms/op
+                 gc.alloc.rate:      3089.880 MB/sec
+                 gc.alloc.rate.norm: 102694874.500 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            16.000 ms
+
+
+# Run progress: 60.71% complete, ETA 00:01:45
+# Fork: 2 of 2
+# Warmup Iteration   1: 381.468 ms/op
+# Warmup Iteration   2: 34.400 ms/op
+# Warmup Iteration   3: 39.771 ms/op
+# Warmup Iteration   4: 31.807 ms/op
+Iteration   1: 53.752 ms/op
+                 gc.alloc.rate:      1820.772 MB/sec
+                 gc.alloc.rate.norm: 102697553.684 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            7.000 ms
+
+Iteration   2: 55.931 ms/op
+                 gc.alloc.rate:      1750.125 MB/sec
+                 gc.alloc.rate.norm: 102697666.667 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            14.000 ms
+
+Iteration   3: 27.714 ms/op
+                 gc.alloc.rate:      3532.433 MB/sec
+                 gc.alloc.rate.norm: 102697356.757 B/op
+                 gc.count:           6.000 counts
+                 gc.time:            12.000 ms
+
+Iteration   4: 31.625 ms/op
+                 gc.alloc.rate:      3089.839 MB/sec
+                 gc.alloc.rate.norm: 102694903.250 B/op
+                 gc.count:           5.000 counts
+                 gc.time:            12.000 ms
+
+Iteration   5: 29.067 ms/op
+                 gc.alloc.rate:      3350.820 MB/sec
+                 gc.alloc.rate.norm: 102691815.086 B/op
+                 gc.count:           6.000 counts
+                 gc.time:            15.000 ms
+
+
+
+Result "com.example.priceparser.benchmark.ManyPagesBenchmark.parallelStream":
+  37.692 ±(99.9%) 15.071 ms/op [Average]
+  (min, avg, max) = (27.714, 37.692, 55.931), stdev = 9.969
+  CI (99.9%): [22.621, 52.764] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.parallelStream:gc.alloc.rate":
+  2735.040 ±(99.9%) 924.977 MB/sec [Average]
+  (min, avg, max) = (1750.125, 2735.040, 3532.433), stdev = 611.815
+  CI (99.9%): [1810.063, 3660.017] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.parallelStream:gc.alloc.rate.norm":
+  102696350.461 ±(99.9%) 3618.480 B/op [Average]
+  (min, avg, max) = (102691815.086, 102696350.461, 102700920.828), stdev = 2393.401
+  CI (99.9%): [102692731.980, 102699968.941] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.parallelStream:gc.count":
+  46.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (3.000, 4.600, 6.000), stdev = 1.174
+  CI (99.9%): [46.000, 46.000] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.parallelStream:gc.time":
+  133.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (7.000, 13.300, 17.000), stdev = 3.529
+  CI (99.9%): [133.000, 133.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.12.1, OpenJDK 64-Bit Server VM, 21.0.12.1+1-LTS
+# VM invoker: /Users/elena/Library/Java/JavaVirtualMachines/ms-21.0.12.1/Contents/Home/bin/java
+# VM options: -Xms1g -Xmx1g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 4 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.example.priceparser.benchmark.ManyPagesBenchmark.stream
+# Parameters: (pages = 1)
+
+# Run progress: 64.29% complete, ETA 00:01:35
+# Fork: 1 of 2
+# Warmup Iteration   1: 3.024 ms/op
+# Warmup Iteration   2: 2.900 ms/op
+# Warmup Iteration   3: 2.891 ms/op
+# Warmup Iteration   4: 3.295 ms/op
+Iteration   1: 2.495 ms/op
+                 gc.alloc.rate:      784.813 MB/sec
+                 gc.alloc.rate.norm: 2054161.231 B/op
+                 gc.count:           1.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   2: 3.168 ms/op
+                 gc.alloc.rate:      617.664 MB/sec
+                 gc.alloc.rate.norm: 2054165.700 B/op
+                 gc.count:           1.000 counts
+                 gc.time:            4.000 ms
+
+Iteration   3: 2.901 ms/op
+                 gc.alloc.rate:      674.870 MB/sec
+                 gc.alloc.rate.norm: 2054023.306 B/op
+                 gc.count:           1.000 counts
+                 gc.time:            4.000 ms
+
+Iteration   4: 1.736 ms/op
+                 gc.alloc.rate:      1127.855 MB/sec
+                 gc.alloc.rate.norm: 2053913.931 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            6.000 ms
+
+Iteration   5: 1.935 ms/op
+                 gc.alloc.rate:      1010.819 MB/sec
+                 gc.alloc.rate.norm: 2053874.574 B/op
+                 gc.count:           1.000 counts
+                 gc.time:            2.000 ms
+
+
+# Run progress: 67.86% complete, ETA 00:01:26
+# Fork: 2 of 2
+# Warmup Iteration   1: 2.319 ms/op
+# Warmup Iteration   2: 1.628 ms/op
+# Warmup Iteration   3: 1.276 ms/op
+# Warmup Iteration   4: 1.588 ms/op
+Iteration   1: 1.855 ms/op
+                 gc.alloc.rate:      1055.576 MB/sec
+                 gc.alloc.rate.norm: 2053879.439 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   2: 2.315 ms/op
+                 gc.alloc.rate:      845.820 MB/sec
+                 gc.alloc.rate.norm: 2053840.092 B/op
+                 gc.count:           1.000 counts
+                 gc.time:            1.000 ms
+
+Iteration   3: 2.595 ms/op
+                 gc.alloc.rate:      754.627 MB/sec
+                 gc.alloc.rate.norm: 2053841.943 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            4.000 ms
+
+Iteration   4: 3.099 ms/op
+                 gc.alloc.rate:      631.580 MB/sec
+                 gc.alloc.rate.norm: 2053845.366 B/op
+                 gc.count:           1.000 counts
+                 gc.time:            5.000 ms
+
+Iteration   5: 3.878 ms/op
+                 gc.alloc.rate:      504.100 MB/sec
+                 gc.alloc.rate.norm: 2053859.552 B/op
+                 gc.count:           ≈ 0 counts
+
+
+
+Result "com.example.priceparser.benchmark.ManyPagesBenchmark.stream":
+  2.598 ±(99.9%) 1.024 ms/op [Average]
+  (min, avg, max) = (1.736, 2.598, 3.878), stdev = 0.678
+  CI (99.9%): [1.573, 3.622] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.stream:gc.alloc.rate":
+  800.772 ±(99.9%) 313.287 MB/sec [Average]
+  (min, avg, max) = (504.100, 800.772, 1127.855), stdev = 207.220
+  CI (99.9%): [487.485, 1114.060] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.stream:gc.alloc.rate.norm":
+  2053940.513 ±(99.9%) 195.487 B/op [Average]
+  (min, avg, max) = (2053840.092, 2053940.513, 2054165.700), stdev = 129.303
+  CI (99.9%): [2053745.026, 2054136.001] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.stream:gc.count":
+  12.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (≈ 0, 1.200, 2.000), stdev = 0.632
+  CI (99.9%): [12.000, 12.000] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.stream:gc.time":
+  31.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (≈ 0, 3.100, 6.000), stdev = 1.853
+  CI (99.9%): [31.000, 31.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.12.1, OpenJDK 64-Bit Server VM, 21.0.12.1+1-LTS
+# VM invoker: /Users/elena/Library/Java/JavaVirtualMachines/ms-21.0.12.1/Contents/Home/bin/java
+# VM options: -Xms1g -Xmx1g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 4 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.example.priceparser.benchmark.ManyPagesBenchmark.stream
+# Parameters: (pages = 8)
+
+# Run progress: 71.43% complete, ETA 00:01:16
+# Fork: 1 of 2
+# Warmup Iteration   1: 17.723 ms/op
+# Warmup Iteration   2: 12.158 ms/op
+# Warmup Iteration   3: 10.847 ms/op
+# Warmup Iteration   4: 11.685 ms/op
+Iteration   1: 13.153 ms/op
+                 gc.alloc.rate:      1191.087 MB/sec
+                 gc.alloc.rate.norm: 16430661.091 B/op
+                 gc.count:           1.000 counts
+                 gc.time:            1.000 ms
+
+Iteration   2: 10.430 ms/op
+                 gc.alloc.rate:      1502.116 MB/sec
+                 gc.alloc.rate.norm: 16430416.165 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   3: 10.905 ms/op
+                 gc.alloc.rate:      1436.572 MB/sec
+                 gc.alloc.rate.norm: 16430446.194 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   4: 10.748 ms/op
+                 gc.alloc.rate:      1457.535 MB/sec
+                 gc.alloc.rate.norm: 16430417.872 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   5: 10.607 ms/op
+                 gc.alloc.rate:      1476.316 MB/sec
+                 gc.alloc.rate.norm: 16430214.147 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            2.000 ms
+
+
+# Run progress: 75.00% complete, ETA 00:01:06
+# Fork: 2 of 2
+# Warmup Iteration   1: 20.236 ms/op
+# Warmup Iteration   2: 13.133 ms/op
+# Warmup Iteration   3: 10.267 ms/op
+# Warmup Iteration   4: 10.352 ms/op
+Iteration   1: 11.169 ms/op
+                 gc.alloc.rate:      1402.591 MB/sec
+                 gc.alloc.rate.norm: 16430597.422 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   2: 10.669 ms/op
+                 gc.alloc.rate:      1468.490 MB/sec
+                 gc.alloc.rate.norm: 16430417.872 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   3: 9.862 ms/op
+                 gc.alloc.rate:      1588.575 MB/sec
+                 gc.alloc.rate.norm: 16430437.176 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   4: 10.334 ms/op
+                 gc.alloc.rate:      1515.894 MB/sec
+                 gc.alloc.rate.norm: 16430377.633 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   5: 10.316 ms/op
+                 gc.alloc.rate:      1518.066 MB/sec
+                 gc.alloc.rate.norm: 16430187.429 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            2.000 ms
+
+
+
+Result "com.example.priceparser.benchmark.ManyPagesBenchmark.stream":
+  10.819 ±(99.9%) 1.353 ms/op [Average]
+  (min, avg, max) = (9.862, 10.819, 13.153), stdev = 0.895
+  CI (99.9%): [9.467, 12.172] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.stream:gc.alloc.rate":
+  1455.724 ±(99.9%) 160.255 MB/sec [Average]
+  (min, avg, max) = (1191.087, 1455.724, 1588.575), stdev = 105.999
+  CI (99.9%): [1295.469, 1615.979] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.stream:gc.alloc.rate.norm":
+  16430417.300 ±(99.9%) 218.970 B/op [Average]
+  (min, avg, max) = (16430187.429, 16430417.300, 16430661.091), stdev = 144.835
+  CI (99.9%): [16430198.330, 16430636.270] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.stream:gc.count":
+  23.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (1.000, 2.300, 3.000), stdev = 0.675
+  CI (99.9%): [23.000, 23.000] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.stream:gc.time":
+  21.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 2.100, 3.000), stdev = 0.568
+  CI (99.9%): [21.000, 21.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.12.1, OpenJDK 64-Bit Server VM, 21.0.12.1+1-LTS
+# VM invoker: /Users/elena/Library/Java/JavaVirtualMachines/ms-21.0.12.1/Contents/Home/bin/java
+# VM options: -Xms1g -Xmx1g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 4 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.example.priceparser.benchmark.ManyPagesBenchmark.stream
+# Parameters: (pages = 50)
+
+# Run progress: 78.57% complete, ETA 00:00:57
+# Fork: 1 of 2
+# Warmup Iteration   1: 105.958 ms/op
+# Warmup Iteration   2: 75.063 ms/op
+# Warmup Iteration   3: 61.877 ms/op
+# Warmup Iteration   4: 64.178 ms/op
+Iteration   1: 63.666 ms/op
+                 gc.alloc.rate:      1538.007 MB/sec
+                 gc.alloc.rate.norm: 102687095.500 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   2: 72.426 ms/op
+                 gc.alloc.rate:      1351.766 MB/sec
+                 gc.alloc.rate.norm: 102686960.000 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   3: 63.175 ms/op
+                 gc.alloc.rate:      1549.837 MB/sec
+                 gc.alloc.rate.norm: 102687058.000 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   4: 67.276 ms/op
+                 gc.alloc.rate:      1455.378 MB/sec
+                 gc.alloc.rate.norm: 102686926.933 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            1.000 ms
+
+Iteration   5: 61.516 ms/op
+                 gc.alloc.rate:      1591.045 MB/sec
+                 gc.alloc.rate.norm: 102685877.176 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            3.000 ms
+
+
+# Run progress: 82.14% complete, ETA 00:00:47
+# Fork: 2 of 2
+# Warmup Iteration   1: 126.042 ms/op
+# Warmup Iteration   2: 80.927 ms/op
+# Warmup Iteration   3: 64.056 ms/op
+# Warmup Iteration   4: 73.744 ms/op
+Iteration   1: 61.209 ms/op
+                 gc.alloc.rate:      1599.648 MB/sec
+                 gc.alloc.rate.norm: 102686297.882 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   2: 81.810 ms/op
+                 gc.alloc.rate:      1196.648 MB/sec
+                 gc.alloc.rate.norm: 102685398.154 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            7.000 ms
+
+Iteration   3: 81.505 ms/op
+                 gc.alloc.rate:      1201.006 MB/sec
+                 gc.alloc.rate.norm: 102685595.077 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   4: 68.248 ms/op
+                 gc.alloc.rate:      1434.657 MB/sec
+                 gc.alloc.rate.norm: 102685324.800 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   5: 77.700 ms/op
+                 gc.alloc.rate:      1258.991 MB/sec
+                 gc.alloc.rate.norm: 102684183.385 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            1.000 ms
+
+
+
+Result "com.example.priceparser.benchmark.ManyPagesBenchmark.stream":
+  69.853 ±(99.9%) 12.171 ms/op [Average]
+  (min, avg, max) = (61.209, 69.853, 81.810), stdev = 8.050
+  CI (99.9%): [57.682, 82.024] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.stream:gc.alloc.rate":
+  1417.698 ±(99.9%) 237.527 MB/sec [Average]
+  (min, avg, max) = (1196.648, 1417.698, 1599.648), stdev = 157.110
+  CI (99.9%): [1180.171, 1655.226] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.stream:gc.alloc.rate.norm":
+  102686071.691 ±(99.9%) 1463.622 B/op [Average]
+  (min, avg, max) = (102684183.385, 102686071.691, 102687095.500), stdev = 968.096
+  CI (99.9%): [102684608.068, 102687535.313] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.stream:gc.count":
+  25.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (2.000, 2.500, 3.000), stdev = 0.527
+  CI (99.9%): [25.000, 25.000] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.ManyPagesBenchmark.stream:gc.time":
+  27.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 2.700, 7.000), stdev = 1.703
+  CI (99.9%): [27.000, 27.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.12.1, OpenJDK 64-Bit Server VM, 21.0.12.1+1-LTS
+# VM invoker: /Users/elena/Library/Java/JavaVirtualMachines/ms-21.0.12.1/Contents/Home/bin/java
+# VM options: -Xms1g -Xmx1g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 4 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.example.priceparser.benchmark.PageParserBenchmark.catalogPage
+
+# Run progress: 85.71% complete, ETA 00:00:38
+# Fork: 1 of 2
+# Warmup Iteration   1: 3088.462 us/op
+# Warmup Iteration   2: 2160.255 us/op
+# Warmup Iteration   3: 2024.650 us/op
+# Warmup Iteration   4: 2283.406 us/op
+Iteration   1: 2080.191 us/op
+                 gc.alloc.rate:      1286.256 MB/sec
+                 gc.alloc.rate.norm: 2806174.347 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   2: 1824.833 us/op
+                 gc.alloc.rate:      1466.296 MB/sec
+                 gc.alloc.rate.norm: 2806172.625 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            1.000 ms
+
+Iteration   3: 2057.896 us/op
+                 gc.alloc.rate:      1300.178 MB/sec
+                 gc.alloc.rate.norm: 2806174.200 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   4: 1991.008 us/op
+                 gc.alloc.rate:      1343.809 MB/sec
+                 gc.alloc.rate.norm: 2806173.750 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            5.000 ms
+
+Iteration   5: 1904.747 us/op
+                 gc.alloc.rate:      1404.774 MB/sec
+                 gc.alloc.rate.norm: 2806173.202 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            1.000 ms
+
+
+# Run progress: 89.29% complete, ETA 00:00:28
+# Fork: 2 of 2
+# Warmup Iteration   1: 3211.444 us/op
+# Warmup Iteration   2: 2348.324 us/op
+# Warmup Iteration   3: 1862.248 us/op
+# Warmup Iteration   4: 2015.988 us/op
+Iteration   1: 2094.216 us/op
+                 gc.alloc.rate:      1277.540 MB/sec
+                 gc.alloc.rate.norm: 2806174.467 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            4.000 ms
+
+Iteration   2: 1827.818 us/op
+                 gc.alloc.rate:      1463.834 MB/sec
+                 gc.alloc.rate.norm: 2806172.567 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   3: 1963.568 us/op
+                 gc.alloc.rate:      1362.741 MB/sec
+                 gc.alloc.rate.norm: 2806173.563 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   4: 1938.620 us/op
+                 gc.alloc.rate:      1380.148 MB/sec
+                 gc.alloc.rate.norm: 2806173.380 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   5: 1867.736 us/op
+                 gc.alloc.rate:      1432.515 MB/sec
+                 gc.alloc.rate.norm: 2806172.883 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            1.000 ms
+
+
+
+Result "com.example.priceparser.benchmark.PageParserBenchmark.catalogPage":
+  1955.063 ±(99.9%) 151.638 us/op [Average]
+  (min, avg, max) = (1824.833, 1955.063, 2094.216), stdev = 100.299
+  CI (99.9%): [1803.426, 2106.701] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.PageParserBenchmark.catalogPage:gc.alloc.rate":
+  1371.809 ±(99.9%) 106.238 MB/sec [Average]
+  (min, avg, max) = (1277.540, 1371.809, 1466.296), stdev = 70.270
+  CI (99.9%): [1265.571, 1478.048] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.PageParserBenchmark.catalogPage:gc.alloc.rate.norm":
+  2806173.498 ±(99.9%) 1.048 B/op [Average]
+  (min, avg, max) = (2806172.567, 2806173.498, 2806174.467), stdev = 0.693
+  CI (99.9%): [2806172.450, 2806174.547] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.PageParserBenchmark.catalogPage:gc.count":
+  22.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (2.000, 2.200, 3.000), stdev = 0.422
+  CI (99.9%): [22.000, 22.000] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.PageParserBenchmark.catalogPage:gc.time":
+  22.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 2.200, 5.000), stdev = 1.317
+  CI (99.9%): [22.000, 22.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.12.1, OpenJDK 64-Bit Server VM, 21.0.12.1+1-LTS
+# VM invoker: /Users/elena/Library/Java/JavaVirtualMachines/ms-21.0.12.1/Contents/Home/bin/java
+# VM options: -Xms1g -Xmx1g
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 4 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: com.example.priceparser.benchmark.PageParserBenchmark.productPage
+
+# Run progress: 92.86% complete, ETA 00:00:19
+# Fork: 1 of 2
+# Warmup Iteration   1: 2319.361 us/op
+# Warmup Iteration   2: 1857.985 us/op
+# Warmup Iteration   3: 1722.781 us/op
+# Warmup Iteration   4: 1487.935 us/op
+Iteration   1: 1390.301 us/op
+                 gc.alloc.rate:      1408.476 MB/sec
+                 gc.alloc.rate.norm: 2053757.654 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            4.000 ms
+
+Iteration   2: 1278.837 us/op
+                 gc.alloc.rate:      1531.291 MB/sec
+                 gc.alloc.rate.norm: 2053704.906 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            1.000 ms
+
+Iteration   3: 1227.106 us/op
+                 gc.alloc.rate:      1595.890 MB/sec
+                 gc.alloc.rate.norm: 2053707.551 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            3.000 ms
+
+Iteration   4: 1476.480 us/op
+                 gc.alloc.rate:      1326.140 MB/sec
+                 gc.alloc.rate.norm: 2053706.197 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   5: 1366.155 us/op
+                 gc.alloc.rate:      1433.361 MB/sec
+                 gc.alloc.rate.norm: 2053706.128 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            2.000 ms
+
+
+# Run progress: 96.43% complete, ETA 00:00:09
+# Fork: 2 of 2
+# Warmup Iteration   1: 2241.001 us/op
+# Warmup Iteration   2: 1622.119 us/op
+# Warmup Iteration   3: 1246.861 us/op
+# Warmup Iteration   4: 1279.187 us/op
+Iteration   1: 1364.668 us/op
+                 gc.alloc.rate:      1434.869 MB/sec
+                 gc.alloc.rate.norm: 2053720.065 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   2: 1253.088 us/op
+                 gc.alloc.rate:      1562.431 MB/sec
+                 gc.alloc.rate.norm: 2053704.608 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   3: 1252.942 us/op
+                 gc.alloc.rate:      1563.002 MB/sec
+                 gc.alloc.rate.norm: 2053707.796 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   4: 1250.339 us/op
+                 gc.alloc.rate:      1565.228 MB/sec
+                 gc.alloc.rate.norm: 2053705.268 B/op
+                 gc.count:           3.000 counts
+                 gc.time:            2.000 ms
+
+Iteration   5: 1492.215 us/op
+                 gc.alloc.rate:      1312.058 MB/sec
+                 gc.alloc.rate.norm: 2053706.303 B/op
+                 gc.count:           2.000 counts
+                 gc.time:            1.000 ms
+
+
+
+Result "com.example.priceparser.benchmark.PageParserBenchmark.productPage":
+  1335.213 ±(99.9%) 146.967 us/op [Average]
+  (min, avg, max) = (1227.106, 1335.213, 1492.215), stdev = 97.210
+  CI (99.9%): [1188.246, 1482.180] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.PageParserBenchmark.productPage:gc.alloc.rate":
+  1473.274 ±(99.9%) 157.571 MB/sec [Average]
+  (min, avg, max) = (1312.058, 1473.274, 1595.890), stdev = 104.223
+  CI (99.9%): [1315.704, 1630.845] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.PageParserBenchmark.productPage:gc.alloc.rate.norm":
+  2053712.648 ±(99.9%) 24.860 B/op [Average]
+  (min, avg, max) = (2053704.608, 2053712.648, 2053757.654), stdev = 16.444
+  CI (99.9%): [2053687.787, 2053737.508] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.PageParserBenchmark.productPage:gc.count":
+  24.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (2.000, 2.400, 3.000), stdev = 0.516
+  CI (99.9%): [24.000, 24.000] (assumes normal distribution)
+
+Secondary result "com.example.priceparser.benchmark.PageParserBenchmark.productPage:gc.time":
+  21.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (1.000, 2.100, 4.000), stdev = 0.876
+  CI (99.9%): [21.000, 21.000] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:04:26
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                                              (pages)  Mode  Cnt          Score      Error   Units
+ManyPagesBenchmark.executorService                           1  avgt   10          1.490 ±    0.337   ms/op
+ManyPagesBenchmark.executorService:gc.alloc.rate             1  avgt   10       1337.394 ±  259.147  MB/sec
+ManyPagesBenchmark.executorService:gc.alloc.rate.norm        1  avgt   10    2054020.864 ±  142.162    B/op
+ManyPagesBenchmark.executorService:gc.count                  1  avgt   10         23.000             counts
+ManyPagesBenchmark.executorService:gc.time                   1  avgt   10         21.000                 ms
+ManyPagesBenchmark.executorService                           8  avgt   10          5.279 ±    0.542   ms/op
+ManyPagesBenchmark.executorService:gc.alloc.rate             8  avgt   10       2979.227 ±  307.627  MB/sec
+ManyPagesBenchmark.executorService:gc.alloc.rate.norm        8  avgt   10   16431104.652 ±  595.725    B/op
+ManyPagesBenchmark.executorService:gc.count                  8  avgt   10         49.000             counts
+ManyPagesBenchmark.executorService:gc.time                   8  avgt   10         73.000                 ms
+ManyPagesBenchmark.executorService                          50  avgt   10         28.582 ±    2.342   ms/op
+ManyPagesBenchmark.executorService:gc.alloc.rate            50  avgt   10       3432.069 ±  280.189  MB/sec
+ManyPagesBenchmark.executorService:gc.alloc.rate.norm       50  avgt   10  102691853.774 ± 7728.665    B/op
+ManyPagesBenchmark.executorService:gc.count                 50  avgt   10         57.000             counts
+ManyPagesBenchmark.executorService:gc.time                  50  avgt   10         96.000                 ms
+ManyPagesBenchmark.forLoop                                   1  avgt   10          1.358 ±    0.182   ms/op
+ManyPagesBenchmark.forLoop:gc.alloc.rate                     1  avgt   10       1451.144 ±  187.190  MB/sec
+ManyPagesBenchmark.forLoop:gc.alloc.rate.norm                1  avgt   10    2053677.804 ±   28.691    B/op
+ManyPagesBenchmark.forLoop:gc.count                          1  avgt   10         25.000             counts
+ManyPagesBenchmark.forLoop:gc.time                           1  avgt   10         25.000                 ms
+ManyPagesBenchmark.forLoop                                   8  avgt   10         10.378 ±    1.196   ms/op
+ManyPagesBenchmark.forLoop:gc.alloc.rate                     8  avgt   10       1516.596 ±  157.732  MB/sec
+ManyPagesBenchmark.forLoop:gc.alloc.rate.norm                8  avgt   10   16430293.219 ±  135.122    B/op
+ManyPagesBenchmark.forLoop:gc.count                          8  avgt   10         25.000             counts
+ManyPagesBenchmark.forLoop:gc.time                           8  avgt   10         23.000                 ms
+ManyPagesBenchmark.forLoop                                  50  avgt   10         67.807 ±   10.446   ms/op
+ManyPagesBenchmark.forLoop:gc.alloc.rate                    50  avgt   10       1455.788 ±  200.871  MB/sec
+ManyPagesBenchmark.forLoop:gc.alloc.rate.norm               50  avgt   10  102687000.689 ±  566.281    B/op
+ManyPagesBenchmark.forLoop:gc.count                         50  avgt   10         25.000             counts
+ManyPagesBenchmark.forLoop:gc.time                          50  avgt   10         22.000                 ms
+ManyPagesBenchmark.parallelStream                            1  avgt   10          1.926 ±    1.044   ms/op
+ManyPagesBenchmark.parallelStream:gc.alloc.rate              1  avgt   10       1142.158 ±  599.080  MB/sec
+ManyPagesBenchmark.parallelStream:gc.alloc.rate.norm         1  avgt   10    2053955.159 ±   36.662    B/op
+ManyPagesBenchmark.parallelStream:gc.count                   1  avgt   10         20.000             counts
+ManyPagesBenchmark.parallelStream:gc.time                    1  avgt   10         44.000                 ms
+ManyPagesBenchmark.parallelStream                            8  avgt   10          6.945 ±    1.489   ms/op
+ManyPagesBenchmark.parallelStream:gc.alloc.rate              8  avgt   10       2290.650 ±  461.193  MB/sec
+ManyPagesBenchmark.parallelStream:gc.alloc.rate.norm         8  avgt   10   16431699.253 ±  919.825    B/op
+ManyPagesBenchmark.parallelStream:gc.count                   8  avgt   10         39.000             counts
+ManyPagesBenchmark.parallelStream:gc.time                    8  avgt   10        134.000                 ms
+ManyPagesBenchmark.parallelStream                           50  avgt   10         37.692 ±   15.071   ms/op
+ManyPagesBenchmark.parallelStream:gc.alloc.rate             50  avgt   10       2735.040 ±  924.977  MB/sec
+ManyPagesBenchmark.parallelStream:gc.alloc.rate.norm        50  avgt   10  102696350.461 ± 3618.480    B/op
+ManyPagesBenchmark.parallelStream:gc.count                  50  avgt   10         46.000             counts
+ManyPagesBenchmark.parallelStream:gc.time                   50  avgt   10        133.000                 ms
+ManyPagesBenchmark.stream                                    1  avgt   10          2.598 ±    1.024   ms/op
+ManyPagesBenchmark.stream:gc.alloc.rate                      1  avgt   10        800.772 ±  313.287  MB/sec
+ManyPagesBenchmark.stream:gc.alloc.rate.norm                 1  avgt   10    2053940.513 ±  195.487    B/op
+ManyPagesBenchmark.stream:gc.count                           1  avgt   10         12.000             counts
+ManyPagesBenchmark.stream:gc.time                            1  avgt   10         31.000                 ms
+ManyPagesBenchmark.stream                                    8  avgt   10         10.819 ±    1.353   ms/op
+ManyPagesBenchmark.stream:gc.alloc.rate                      8  avgt   10       1455.724 ±  160.255  MB/sec
+ManyPagesBenchmark.stream:gc.alloc.rate.norm                 8  avgt   10   16430417.300 ±  218.970    B/op
+ManyPagesBenchmark.stream:gc.count                           8  avgt   10         23.000             counts
+ManyPagesBenchmark.stream:gc.time                            8  avgt   10         21.000                 ms
+ManyPagesBenchmark.stream                                   50  avgt   10         69.853 ±   12.171   ms/op
+ManyPagesBenchmark.stream:gc.alloc.rate                     50  avgt   10       1417.698 ±  237.527  MB/sec
+ManyPagesBenchmark.stream:gc.alloc.rate.norm                50  avgt   10  102686071.691 ± 1463.622    B/op
+ManyPagesBenchmark.stream:gc.count                          50  avgt   10         25.000             counts
+ManyPagesBenchmark.stream:gc.time                           50  avgt   10         27.000                 ms
+PageParserBenchmark.catalogPage                            N/A  avgt   10       1955.063 ±  151.638   us/op
+PageParserBenchmark.catalogPage:gc.alloc.rate              N/A  avgt   10       1371.809 ±  106.238  MB/sec
+PageParserBenchmark.catalogPage:gc.alloc.rate.norm         N/A  avgt   10    2806173.498 ±    1.048    B/op
+PageParserBenchmark.catalogPage:gc.count                   N/A  avgt   10         22.000             counts
+PageParserBenchmark.catalogPage:gc.time                    N/A  avgt   10         22.000                 ms
+PageParserBenchmark.productPage                            N/A  avgt   10       1335.213 ±  146.967   us/op
+PageParserBenchmark.productPage:gc.alloc.rate              N/A  avgt   10       1473.274 ±  157.571  MB/sec
+PageParserBenchmark.productPage:gc.alloc.rate.norm         N/A  avgt   10    2053712.648 ±   24.860    B/op
+PageParserBenchmark.productPage:gc.count                   N/A  avgt   10         24.000             counts
+PageParserBenchmark.productPage:gc.time                    N/A  avgt   10         21.000                 ms
+
+Benchmark result is saved to /Users/elena/Downloads/price-parser/perf/results/before/jmh.json

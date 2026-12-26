@@ -14,7 +14,7 @@ public class AnswerFilter {
     private String currency;
     // часть адреса сайта, например labirint или book24
     private String site;
-    // true - только последний обход каждой ссылки, false - вся история
+    // true: только последний обход каждой ссылки, false: вся история
     private boolean latestOnly = true;
 
     // сортировка: parsedAt, price, title, publishedAt; порядок: asc или desc

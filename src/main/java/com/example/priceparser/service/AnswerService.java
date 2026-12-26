@@ -1,21 +1,22 @@
 package com.example.priceparser.service;
 
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.List;
-import java.util.concurrent.ConcurrentMap;
-import java.util.stream.Collectors;
-
 import com.example.priceparser.model.AnswerFilter;
 import com.example.priceparser.model.PageResponse;
 import com.example.priceparser.model.Product;
 import com.example.priceparser.repository.ProductRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 /**
  * Выборка результатов для GET /answer.
- * Данные берутся из H2, а фильтруются параллельным стримом (parallelStream):
- * записи делятся на части и проверяются в нескольких потоках ForkJoinPool.
+ *
+ * Раньше сервис загружал из H2 всю таблицу и фильтровал её через parallelStream.
+ * На 20 000 записей это давало сотни мегабайт мусора в секунду и частые полные сборки мусора.
+ * Теперь фильтры, сортировка и страница переводятся в один SQL-запрос (плюс count для totalElements),
+ * и из базы приходит только нужная страница. Последний обход отмечен флагом latest (см. ProductStore).
  */
 @Service
 public class AnswerService {
@@ -33,97 +34,93 @@ public class AnswerService {
         if (filter.getSize() < 1 || filter.getSize() > 100) {
             throw new IllegalArgumentException("size должен быть от 1 до 100");
         }
-        Comparator<Product> comparator = buildComparator(filter.getSort(), filter.getOrder());
+        Sort sort = buildSort(filter.getSort(), filter.getOrder());
 
-        List<Product> all = repository.findAll();
+        Specification<Product> spec = Specification.allOf(
+                filter.isLatestOnly() ? latestByUrl() : null,
+                text(filter.getQ()),
+                minPrice(filter),
+                maxPrice(filter),
+                currency(filter.getCurrency()),
+                site(filter.getSite()));
 
-        Collection<Product> source = all;
-        if (filter.isLatestOnly()) {
-            source = latestByUrl(all);
-        }
-
-        // sorted() в параллельном стриме сортирует части в разных потоках и потом сливает их,
-        // toList() сохраняет получившийся порядок
-        List<Product> sorted = source.parallelStream()
-                .filter(product -> matches(product, filter))
-                .sorted(comparator)
-                .toList();
-
-        int from = Math.min(filter.getPage() * filter.getSize(), sorted.size());
-        int to = Math.min(from + filter.getSize(), sorted.size());
-        List<Product> pageContent = sorted.subList(from, to);
-
-        return new PageResponse(pageContent, filter.getPage(), filter.getSize(), sorted.size(),
+        Page<Product> page = repository.findAll(spec, PageRequest.of(filter.getPage(), filter.getSize(), sort));
+        return new PageResponse(page.getContent(), filter.getPage(), filter.getSize(), page.getTotalElements(),
                 filter.getSort(), filter.getOrder());
     }
 
-    private Comparator<Product> buildComparator(String sort, String order) {
-        Comparator<Product> comparator;
-        switch (sort) {
-            case "price" -> comparator = Comparator.comparing(Product::getPrice,
-                    Comparator.nullsLast(Comparator.naturalOrder()));
-            case "title" -> comparator = Comparator.comparing(Product::getTitle,
-                    Comparator.nullsLast(String.CASE_INSENSITIVE_ORDER));
-            case "publishedAt" -> comparator = Comparator.comparing(Product::getPublishedAt,
-                    Comparator.nullsLast(Comparator.naturalOrder()));
-            case "parsedAt" -> comparator = Comparator.comparing(Product::getParsedAt,
-                    Comparator.nullsLast(Comparator.naturalOrder()));
-            default -> throw new IllegalArgumentException(
-                    "sort может быть только parsedAt, price, title или publishedAt");
-        }
-
+    private Sort buildSort(String sort, String order) {
+        Sort.Direction direction;
         if ("desc".equalsIgnoreCase(order)) {
-            comparator = comparator.reversed();
-        } else if (!"asc".equalsIgnoreCase(order)) {
+            direction = Sort.Direction.DESC;
+        } else if ("asc".equalsIgnoreCase(order)) {
+            direction = Sort.Direction.ASC;
+        } else {
             throw new IllegalArgumentException("order может быть только asc или desc");
         }
+
+        Sort.Order main = switch (sort) {
+            case "price", "publishedAt", "parsedAt" -> new Sort.Order(direction, sort);
+            // название сортируем без учёта регистра: order by lower(title)
+            case "title" -> new Sort.Order(direction, "title").ignoreCase();
+            default -> throw new IllegalArgumentException(
+                    "sort может быть только parsedAt, price, title или publishedAt");
+        };
         // при равных значениях порядок по id, чтобы страницы не перемешивались
-        return comparator.thenComparing(Product::getId, Comparator.nullsLast(Comparator.naturalOrder()));
+        return Sort.by(main, Sort.Order.asc("id"));
     }
 
     /**
-     * Для каждой ссылки оставляет только последний обход.
-     * toConcurrentMap подходит для параллельного стрима: потоки пишут в одну ConcurrentHashMap.
+     * Только последний обход каждой ссылки: флаг latest ставит ProductStore при сохранении.
      */
-    private Collection<Product> latestByUrl(List<Product> all) {
-        ConcurrentMap<String, Product> latest = all.parallelStream()
-                .collect(Collectors.toConcurrentMap(
-                        Product::getUrl,
-                        product -> product,
-                        (a, b) -> a.getParsedAt().isAfter(b.getParsedAt()) ? a : b));
-        return latest.values();
+    private Specification<Product> latestByUrl() {
+        return (root, query, cb) -> cb.isTrue(root.get("latest"));
     }
 
-    private boolean matches(Product product, AnswerFilter filter) {
-        if (filter.getQ() != null && !filter.getQ().isBlank()) {
-            String q = filter.getQ().toLowerCase();
-            boolean inTitle = product.getTitle() != null && product.getTitle().toLowerCase().contains(q);
-            boolean inDescription = product.getDescription() != null
-                    && product.getDescription().toLowerCase().contains(q);
-            if (!inTitle && !inDescription) {
-                return false;
-            }
+    private Specification<Product> text(String q) {
+        if (q == null || q.isBlank()) {
+            return null;
         }
-        if (filter.getMinPrice() != null) {
-            if (product.getPrice() == null || product.getPrice().compareTo(filter.getMinPrice()) < 0) {
-                return false;
-            }
+        String pattern = like(q);
+        return (root, query, cb) -> cb.or(
+                cb.like(cb.lower(root.get("title")), pattern, '\\'),
+                cb.like(cb.lower(root.get("description")), pattern, '\\'));
+    }
+
+    private Specification<Product> minPrice(AnswerFilter filter) {
+        if (filter.getMinPrice() == null) {
+            return null;
         }
-        if (filter.getMaxPrice() != null) {
-            if (product.getPrice() == null || product.getPrice().compareTo(filter.getMaxPrice()) > 0) {
-                return false;
-            }
+        return (root, query, cb) -> cb.greaterThanOrEqualTo(root.get("price"), filter.getMinPrice());
+    }
+
+    private Specification<Product> maxPrice(AnswerFilter filter) {
+        if (filter.getMaxPrice() == null) {
+            return null;
         }
-        if (filter.getCurrency() != null && !filter.getCurrency().isBlank()) {
-            if (!filter.getCurrency().equalsIgnoreCase(product.getCurrency())) {
-                return false;
-            }
+        return (root, query, cb) -> cb.lessThanOrEqualTo(root.get("price"), filter.getMaxPrice());
+    }
+
+    private Specification<Product> currency(String currency) {
+        if (currency == null || currency.isBlank()) {
+            return null;
         }
-        if (filter.getSite() != null && !filter.getSite().isBlank()) {
-            if (!product.getUrl().toLowerCase().contains(filter.getSite().toLowerCase())) {
-                return false;
-            }
+        return (root, query, cb) -> cb.equal(cb.upper(root.get("currency")), currency.toUpperCase());
+    }
+
+    private Specification<Product> site(String site) {
+        if (site == null || site.isBlank()) {
+            return null;
         }
-        return true;
+        return (root, query, cb) -> cb.like(cb.lower(root.get("url")), like(site), '\\');
+    }
+
+    /** "%текст%" без учёта регистра; % и _ из запроса пользователя экранируются. */
+    private String like(String text) {
+        String escaped = text.toLowerCase()
+                .replace("\\", "\\\\")
+                .replace("%", "\\%")
+                .replace("_", "\\_");
+        return "%" + escaped + "%";
     }
 }

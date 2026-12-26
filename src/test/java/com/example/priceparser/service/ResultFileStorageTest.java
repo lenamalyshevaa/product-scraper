@@ -76,6 +76,21 @@ class ResultFileStorageTest {
         assertEquals(threadCount * recordsPerThread, storage.readLast(1000).size());
     }
 
+    @Test
+    void readOnlyTheTailOfABigFile() {
+        // больше одного куска в 64 КБ, чтобы строки пересекали границу кусков
+        for (int i = 0; i < 2000; i++) {
+            storage.append(product("Книга " + i));
+        }
+
+        List<Product> result = storage.readLast(1500);
+
+        assertEquals(1500, result.size());
+        assertEquals("Книга 1999", result.get(0).getTitle());
+        assertEquals("Книга 500", result.get(1499).getTitle());
+        assertEquals(2000, storage.readLast(5000).size());
+    }
+
     private Product product(String title) {
         Product product = new Product();
         product.setTitle(title);

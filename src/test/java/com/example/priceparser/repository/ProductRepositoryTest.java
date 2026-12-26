@@ -30,7 +30,7 @@ class ProductRepositoryTest {
         List<Product> history = repository.findByUrlOrderByParsedAtAsc(url);
 
         assertEquals(2, history.size());
-        // compareTo, потому что для equals 618 и 618.00 - разные числа
+        // compareTo, потому что для equals 618 и 618.00 считаются разными числами
         assertEquals(0, new BigDecimal("618").compareTo(history.get(0).getPrice()));
         assertEquals(0, new BigDecimal("529").compareTo(history.get(1).getPrice()));
     }

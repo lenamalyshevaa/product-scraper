@@ -1,0 +1,40 @@
+37771:
+ num     #instances         #bytes  class name (module)
+-------------------------------------------------------
+   1:        170587       16792856  [B (java.base@21.0.12.1)
+   2:        165181        3964344  java.lang.String (java.base@21.0.12.1)
+   3:         34169        3456864  [Ljava.lang.Object; (java.base@21.0.12.1)
+   4:         23749        2795296  java.lang.Class (java.base@21.0.12.1)
+   5:         78608        2515456  java.util.concurrent.ConcurrentHashMap$Node (java.base@21.0.12.1)
+   6:           679        2261152  [C (java.base@21.0.12.1)
+   7:         26990        1727360  org.h2.mvstore.cache.CacheLongKeyLIRS$Entry
+   8:         11907        1134048  [I (java.base@21.0.12.1)
+   9:         23112        1030624  [Lorg.h2.value.Value;
+  10:           733        1018096  [Ljava.util.concurrent.ConcurrentHashMap$Node; (java.base@21.0.12.1)
+  11:         10430         917840  java.lang.reflect.Method (java.base@21.0.12.1)
+  12:         27462         878784  org.antlr.v4.runtime.atn.ATNConfig
+  13:         21197         847880  java.util.LinkedHashMap$Entry (java.base@21.0.12.1)
+  14:         51249         819984  java.lang.Object (java.base@21.0.12.1)
+  15:         25396         812672  java.lang.ref.WeakReference (java.base@21.0.12.1)
+  16:          9511         755448  [Ljava.util.HashMap$Node; (java.base@21.0.12.1)
+  17:         21593         690976  java.util.HashMap$Node (java.base@21.0.12.1)
+  18:          9920         634880  java.util.LinkedHashMap (java.base@21.0.12.1)
+  19:         25597         614328  org.h2.value.ValueVarchar
+  20:             2         524320  [Lorg.h2.mvstore.MVMap;
+  21:           547         461648  [J (java.base@21.0.12.1)
+  22:         14265         456480  org.h2.value.ValueTimestampTimeZone
+  23:          9322         447456  java.lang.invoke.MemberName (java.base@21.0.12.1)
+  24:         17832         427968  java.util.ArrayList (java.base@21.0.12.1)
+  25:         10320         412800  java.math.BigDecimal (java.base@21.0.12.1)
+  26:         13068         313632  java.lang.Long (java.base@21.0.12.1)
+  27:           419         304248  [Lorg.antlr.v4.runtime.dfa.DFAState;
+  28:         11214         302168  [Ljava.lang.Class; (java.base@21.0.12.1)
+  29:          7166         286640  java.lang.invoke.MethodType (java.base@21.0.12.1)
+  30:          8584         274688  org.h2.mvstore.Page$PageReference
+  31:          3697         273520  [Ljava.lang.String; (java.base@21.0.12.1)
+  32:            32         263712  [Lorg.h2.mvstore.cache.CacheLongKeyLIRS$Entry;
+  33:          7166         229312  jdk.internal.util.WeakReferenceKey (java.base@21.0.12.1)
+  34:            56         226176  [Ljava.nio.ByteBuffer; (java.base@21.0.12.1)
+  35:          9276         222624  org.h2.value.ValueNumeric
+  36:          5299         211960  org.antlr.v4.runtime.atn.BasicState
+  37:          6437         205984  org.h2.result.DefaultRow

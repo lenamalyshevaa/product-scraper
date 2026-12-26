@@ -2,8 +2,6 @@ package com.example.priceparser.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -16,11 +14,20 @@ import com.example.priceparser.model.Product;
 import com.example.priceparser.repository.ProductRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
+import org.springframework.transaction.support.TransactionOperations;
 
+/**
+ * Фильтры теперь выполняет база, поэтому тест идёт на H2 в памяти.
+ */
+@DataJpaTest
 class AnswerServiceTest {
 
+    @Autowired
+    private ProductRepository repository;
+
     private AnswerService answerService;
-    private long nextId = 1;
 
     @BeforeEach
     void setUp() {
@@ -32,8 +39,8 @@ class AnswerServiceTest {
         products.add(product("https://www.labirint.ru/books/3/", "Книга призраков", "3078", "2026-11-01T11:00:00Z"));
         products.add(product("https://book24.ru/product/4/", "Новый год на Зелёной", "549", "2026-11-01T12:00:00Z"));
 
-        ProductRepository repository = mock(ProductRepository.class);
-        when(repository.findAll()).thenReturn(products);
+        ProductStore store = new ProductStore(repository, TransactionOperations.withoutTransaction());
+        products.forEach(store::saveAsLatest);
         answerService = new AnswerService(repository);
     }
 
@@ -101,9 +108,17 @@ class AnswerServiceTest {
 
         assertEquals(4, page.getTotalElements());
         assertEquals(2, page.getTotalPages());
-        // на второй странице остался один товар - последний по алфавиту
+        // на второй странице остался один товар, последний по алфавиту
         assertEquals(1, page.getContent().size());
         assertEquals("Новый год на Зелёной", page.getContent().get(0).getTitle());
+    }
+
+    @Test
+    void percentInQueryIsNotWildcard() {
+        AnswerFilter filter = new AnswerFilter();
+        filter.setQ("%");
+
+        assertEquals(0, answerService.find(filter).getTotalElements());
     }
 
     @Test
@@ -116,7 +131,6 @@ class AnswerServiceTest {
 
     private Product product(String url, String title, String price, String parsedAt) {
         Product product = new Product();
-        product.setId(nextId++);
         product.setUrl(url);
         product.setTitle(title);
         product.setPrice(new BigDecimal(price));
