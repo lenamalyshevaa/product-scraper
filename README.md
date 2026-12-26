@@ -6,6 +6,21 @@
 
 Основной источник - книжный магазин [Лабиринт](https://www.labirint.ru). Он отдаёт страницы без капчи, а цена и наличие размечены по стандарту schema.org (`itemprop="price"`). Парсер подойдёт и для других магазинов с такой же разметкой. Раньше среди стартовых ссылок был [book24](https://book24.ru), но с ноября 2026 года он закрылся от ботов и на любой запрос отвечает `403 Forbidden`, поэтому все ссылки в примерах ведут на Лабиринт.
 
+### Что где лежит (задание «Метрики, профилирование и оптимизация»)
+
+Работа по заданию лежит в ветке `performance`.
+
+| Что сдать | Где искать |
+|---|---|
+| Исходный код | этот репозиторий, ветка `performance` |
+| Презентация с анализом производительности | [docs/presentation.pdf](docs/presentation.pdf) |
+| Графики из Grafana | [docs/images/](docs/images/): `grafana-before.png`, `grafana-after.png`, `grafana-before-and-after.png` |
+| Таблица отчёта JMeter | [отчёт, раздел 4, «Нагрузочное тестирование JMeter»](docs/REPORT.md#нагрузочное-тестирование-jmeter); полные HTML-отчёты в `perf/results/before/jmeter-report/` и `perf/results/after/jmeter-report/` |
+| Выводы об улучшении производительности | [отчёт, раздел 1 «Итог» и раздел 8 «Выводы»](docs/REPORT.md#8-выводы) |
+| Отчёт о настройке JVM, VisualVM, Micrometer и Prometheus | [docs/REPORT.md](docs/REPORT.md): раздел 3 (Micrometer и Prometheus), раздел 4 (настройка JVM и VisualVM) |
+| Трейсинг OpenTelemetry и Jaeger | [отчёт, раздел 7](docs/REPORT.md#7-шаг-5-opentelemetry-и-jaeger), скриншоты `docs/images/jaeger-*.png` |
+| Thread dump, гистограммы кучи, JMH | `perf/results/before/` и `perf/results/after/` |
+
 ### Запуск
 
 Нужна JDK 17 или новее. Maven, база данных и другие программы не нужны: Maven Wrapper лежит в проекте, база H2 встроена в приложение.
